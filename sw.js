@@ -1,4 +1,4 @@
-const BUILD_VERSION = 'v3.4.0-pwa.3';
+const BUILD_VERSION = 'v3.4.0-pwa.3-icon.1';
 
 function computeScopeId(scopeUrl) {
   let path = '/';
