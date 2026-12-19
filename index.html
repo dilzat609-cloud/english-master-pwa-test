@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#101827"><meta name="color-scheme" content="light dark"><link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png"><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icons/icon-192.png"><title>English Master V3.4.0-PWA</title>
+<meta name="theme-color" content="#101827"><meta name="color-scheme" content="light dark"><link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png"><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icons/icon-192.png"><title>English Master V3.5.0</title>
 <style>
 :root{--bg:#f4f6fa;--ink:#182235;--muted:#718096;--line:#e7ebf2;--blue:#3567e8;--navy:#101827;--card:#fff;--green:#168768;--gold:#c58a32}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"PingFang SC",sans-serif}
@@ -754,6 +754,17 @@ body.em-gate>header,body.em-gate>.wrap,body.em-gate>nav.bottom{visibility:hidden
   #enter.in,#enter.tap,#enter::before,#enter .arrow,#enter .sheen,#wave.go{animation:none}
   #enter.ready{opacity:1;transform:none;filter:none}
 }
+</style><style>
+#dictMeaning .v33eDictVal{white-space:pre-line}
+#clozeExercise input.grammarBlank,.pair341 input{width:105px;text-align:center;font-size:16px;line-height:normal;color:var(--ink);padding:3px;background:var(--em-slot);border:0;border-radius:6px}
+.pair341{display:inline-block;white-space:nowrap;max-width:100%}
+.pair341 input[hidden]{display:none}
+.pair341 input:disabled{opacity:1}
+#fillExercise .pair341 .fillSlot{min-width:50px;width:auto;max-width:145px}
+.yes341{color:#107145!important}.no341{color:#bc3434!important}
+[data-theme=dark] .yes341{color:#7de0aa!important}[data-theme=dark] .no341{color:#ff9999!important}
+#d31Celebrate:has(.errors341){max-height:85dvh;overflow:auto}
+.errors341{text-align:left;line-height:1.6;overflow-wrap:anywhere}
 </style></head>
 <body data-ambient="home" class="em-gate"><script>(function(){try{var m=localStorage.getItem("englishMasterThemeMode")||"auto";var d=m==="dark"||(m==="auto"&&window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches);document.documentElement.setAttribute("data-theme",d?"dark":"light");}catch(_){}})();window.addEventListener("error",function(e){var el=document.getElementById("iosLaunch");if(el)el.classList.add("launchDone");console.error("Startup/script error",e.message);});setTimeout(function(){var el=document.getElementById("iosLaunch");if(el)el.classList.add("launchDone");},5000);</script><button type="button" id="translateSelection" onclick="openSentenceTranslation()">翻译选中句子</button><div id="sentenceShade" onclick="closeSentenceTranslation()"></div><div id="sentencePopup" role="dialog" aria-modal="true"><button type="button" class="v33eModalClose" onclick="closeSentenceTranslation()">×</button><h3>选中内容翻译</h3><div id="sentenceOriginal"></div><div class="v33eDictSection"><div class="v33eDictLabel">中文翻译</div><div id="sentenceResult" aria-live="polite"></div><button id="emSentenceRetry" class="secondary" hidden type="button" onclick="translateSelectedOnline()">重新翻译</button></div><details class="v33eSecondaryFold"><summary>翻译来源与说明</summary><div id="sentenceMethod" class="muted"></div><div class="translationNotice">优先使用本地已审核译文，缺少时自动联网并保存到本机缓存。</div></details><div class="actions" style="margin-top:12px"><button type="button" class="secondary" onclick="closeSentenceTranslation()">关闭</button></div></div><div id="dictShade" class="dictShade" onclick="closeDict()"></div><div id="dictPopup" class="dictPopup" role="dialog" aria-modal="true"><button type="button" class="v33eModalClose" onclick="closeDict()">×</button><div class="v33bDictHeader"><h3 id="dictHead"></h3><div class="v33bAudioWrap"><button type="button" id="dictSpeakBtn" class="v33bAudioBtn" onclick="event.preventDefault();event.stopPropagation();V33B.playPronunciation(window.currentDictionaryWord,this)">🔊 美音</button></div></div><span id="dictAudioStatus" class="v33bAudioTag" role="status" aria-live="polite"></span><div id="dictMeta" class="dictMeta"></div><div id="dictMeaning" class="dictMeaning"></div><section id="c31Context" class="c31Context" hidden><div class="v33eDictLabel">所在原句</div><div id="c31ContextEn" class="c31ContextEn"></div><div class="v33eDictLabel c31ZhLabel">中文翻译</div><div id="c31ContextZh" role="status" aria-live="polite"></div><button type="button" class="secondary" id="c31ContextRetry" hidden>重试翻译</button></section><details id="c31WordExtras" class="v33eSecondaryFold" hidden><summary>固定搭配与词形</summary><div id="c31ExtrasContent"></div></details><div class="dictActionRow" style="margin-top:12px"><button type="button" class="primary" id="dictBookBtn" onclick="saveDictionaryWord()">加入记词本</button><button type="button" class="secondary" onclick="openPage('wordbook');closeDict()">打开记词本</button></div><details class="v33eSecondaryFold"><summary>更多选项与联网说明</summary><div style="display:flex;flex-direction:column;gap:8px"><button type="button" id="dictOnlineBtn" class="secondary onlineTranslateBtn" onclick="translateCurrentWordOnline()">重新尝试联网翻译</button><div class="translationNotice">优先查询离线词库、自定义词条与本地缓存；缺少可靠释义时自动尝试联网。</div><a id="dictExternal" target="_blank" rel="noopener" style="font-size:12px">可选：前往有道核对更多义项</a></div></details></div>
 <section id="intro" aria-label="English Master 欢迎页">
@@ -771,7 +782,7 @@ body.em-gate>header,body.em-gate>.wrap,body.em-gate>nav.bottom{visibility:hidden
 </section>
 <div id="wave" aria-hidden="true"></div>
 <header><div class="wrap" style="padding-bottom:0">
- <div class="topline"><div class="brand">ENGLISH MASTER · CONTEXT STUDY V3.4.0-PWA</div><div class="avatar">✦</div></div>
+ <div class="topline"><div class="brand">ENGLISH MASTER · 3.5.0 CLOUD</div><button id="cloud35" style="white-space:nowrap;border-radius:20px;padding:7px 12px">登录</button></div>
  <div class="heroTitle">英语提分中心</div><div class="heroSub">把每天的努力，变成看得见的进步。</div>
  <div class="scorebox">
   <div class="scoreHead"><span class="examHeading">月考成绩趋势</span></div>
@@ -967,8 +978,10 @@ function vocabSet(){
  return list;
 }
 
+window.emUser=localStorage.emUser35||'';window.emKey=window.emUser?'em35:'+window.emUser:'englishMasterDemo';window.emExisting=!!localStorage[window.emKey];
+window.addEventListener('storage',e=>{if(e.key==='emUser35')location.reload();else if(e.key===window.emKey){window.emStale35=true;location.reload()}})
 let state;
-try { state=JSON.parse(localStorage.getItem('englishMasterDemo')||'{}'); if(!state||typeof state!=='object'||Array.isArray(state))throw Error('format'); } catch(e) { state={}; window.v31CorruptData=true; window.v31CorruptRaw=localStorage.getItem('englishMasterDemo'); }
+try { state=JSON.parse(localStorage.getItem(window.emKey)||'{}'); if(!state||typeof state!=='object'||Array.isArray(state))throw Error('format'); } catch(e) { state={}; window.v31CorruptData=true; window.v31CorruptRaw=localStorage.getItem(window.emKey); }
 state.days ||= {}; state.dailySnapshots ||= {}; state.variantHistory ||= []; state.variantShownIds ||= {}; state.wordSpaced ||= {}; state.seenQuestionIds ||= {}; state.wrong ||= []; state.savedWords ||= []; state.attempts ||= []; state.schemaVersion=31; state.questionUsage ||= {}; state.dailyAssignments ||= {}; state.dailyGrammarResults ||= {}; state.reviewHistory ||= []; 
 state.wordbook ||= {};
 state.customDictionary ||= {};
@@ -1015,7 +1028,7 @@ function enterReview(type,index){
  const box=document.getElementById(type==='c'?'clozeExercise':type==='r'?'readingExercise':'fillExercise');
  const data=r.article||(type==='c'?(index===0?grammarForToday():grammarSecondForToday()):exerciseData(type,index));
  const english=completedEnglish(type==='c'?'g':type,data);
- box.innerHTML='<div class="reviewPanel"><h3>第 '+(index+1)+' 篇 · 首次答题回顾（只读）</h3><p class="muted">首次得分 '+r.score+'/'+r.items.length+' · 答案不能修改</p><article class="article">'+markDictWords(english)+'</article>'+r.items.map((x,i)=>'<div class="reviewItem"><b>第 '+(i+1)+' 题</b><div class="'+(x.ok?'reviewCorrect':'reviewIncorrect')+'">你的答案：'+escapeHtml(x.selected||'未作答')+'</div><div>正确答案：'+escapeHtml(x.answer)+'</div><div class="muted">解析：'+escapeHtml(x.why||'')+'</div></div>').join('')+'</div>';
+ box.innerHTML='<div class="reviewPanel"><h3>第 '+(index+1)+' 篇 · 首次答题回顾（只读）</h3><p class="muted">首次得分 '+r.score+'/'+r.items.length+' · 答案不能修改</p><article class="article">'+markDictWords(english)+'</article>'+r.items.map((x,i)=>type==='c'||type==='f'?grade341(x,i):'<div class="reviewItem"><b>第 '+(i+1)+' 题</b><div class="'+(x.ok?'reviewCorrect':'reviewIncorrect')+'">你的答案：'+escapeHtml(x.selected||'未作答')+'</div><div>正确答案：'+escapeHtml(x.answer)+'</div><div class="muted">解析：'+escapeHtml(x.why||'')+'</div></div>').join('')+'</div>';
  box.appendChild(translationAfterSubmit(type==='c'?'g':type,data));
  const actions=document.createElement('div');actions.className='reviewActions';actions.innerHTML=`<button class="primary" onclick="startReplay('${type}',${index})">重新做一遍</button><button class="secondary" onclick="returnToExercise('${type}')">返回</button>`;box.appendChild(actions);
 }
@@ -1106,7 +1119,9 @@ function renderStreak(){
 
 function emWriteStudy(data){
  try{
-  localStorage.setItem('englishMasterDemo',JSON.stringify(data));
+  if(window.emStale35||(localStorage.emUser35||'')!==window.emUser)throw Error('切换账号');
+if(localStorage[window.emKey]!==JSON.stringify(data)){
+localStorage.setItem(window.emKey,JSON.stringify(data));window.dispatchEvent(new Event('study35'))}
   document.getElementById('emWriteWarning')?.remove();
   return true;
  }catch(_){
@@ -1533,7 +1548,7 @@ window.V33Net = (function(){
   if(/MYMEMORY|TRANSLATED\.NET|QUOTA|WARNING|INVALID|PLEASE TRY|QUERY LENGTH LIMIT/i.test(t)) return '';
   if(/<[^>]+>/.test(t)) return '';
   if(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/.test(t)) return '';
-  if(!/[\u4e00-\u9fff]/.test(t) && /^[a-z0-9\s.,!?'"()-]+$/i.test(t)) return '';
+  if(!/[\u3400-\u9fff]/.test(t)) return '';
   return t;
  }
 
@@ -1614,8 +1629,11 @@ window.V33Net = (function(){
        }
       }
      }
-     if(!definition && !example && !phonetic) throw new Error('empty_entry');
-     return { word, phonetic, partOfSpeech, definition, example, examples: examples.slice(0,3), forms: forms.slice(0,8), synonyms: synonyms.slice(0,6), zhTranslation, audioUrl:'', sourceUrl: String(data.source?.url||''), provider:'freedictionaryapi' };
+     if(!definition && !example && !phonetic && !partOfSpeech) throw new Error('empty_entry');
+     const senses=data.entries.flatMap(e=>(e.senses||[]).map(a=>({
+      pos:e.partOfSpeech,definition:a.definition,zh:(a.translations||[]).filter(t=>/^(zh|cmn|zho|zh-hans)$/i.test(t?.language?.code)).map(t=>validateTranslatedText(t.word,word)).filter(validD31Meaning).join('、')
+     }))).filter(a=>a.pos&&(a.zh||a.definition));
+     return { senses,word, phonetic, partOfSpeech, definition, example, examples: examples.slice(0,3), forms: forms.slice(0,8), synonyms: synonyms.slice(0,6), zhTranslation, audioUrl:'', sourceUrl: String(data.source?.url||''), provider:'freedictionaryapi' };
     }
    },
    {
@@ -1679,8 +1697,9 @@ window.V33Net = (function(){
     }
    }
   }
-  if(!definition && !example && !phonetic) throw new Error('empty_entry');
-  return { word, phonetic, partOfSpeech, definition, example, examples: examples.slice(0,3), forms:[], synonyms: synonyms.slice(0,6), zhTranslation:'', audioUrl, sourceUrl:'', provider: providerId };
+  if(!definition && !example && !phonetic && !partOfSpeech) throw new Error('empty_entry');
+  const senses=data.flatMap(e=>(e.meanings||[]).map(m=>({pos:m.partOfSpeech,definition:m.definitions?.[0]?.definition}))).filter(a=>a.pos&&a.definition);
+  return { senses,word, phonetic, partOfSpeech, definition, example, examples: examples.slice(0,3), forms:[], synonyms: synonyms.slice(0,6), zhTranslation:'', audioUrl, sourceUrl:'', provider: providerId };
  }
 
  function enqueueSlot(deadline, externalSignal){
@@ -1804,7 +1823,7 @@ window.V33Net = (function(){
 
    const workPromise = (async () => {
     const fetchOpts = { signal: controller.signal };
-    if(provider.noCache) fetchOpts.cache = 'no-store';
+    if(provider.noCache || ENDPOINTS.dictionary.includes(provider) || ENDPOINTS.translate.includes(provider)) fetchOpts.cache = 'no-store';
     const res = await fetchImpl(url, fetchOpts);
     status = res.status;
     headers = res.headers || null;
@@ -1813,9 +1832,11 @@ window.V33Net = (function(){
      httpErr.status = res.status;
      throw httpErr;
     }
+    if(!provider.rawText&&res.status===204)throw Error('empty_entry');
     const data = provider.rawText
      ? (typeof res.text === 'function' ? await res.text() : JSON.stringify(await res.json()))
      : await res.json();
+    if(data==null||Array.isArray(data)&&!data.length)throw Error('empty_entry');
     const parsed = await provider.parse(data, inputArg);
     return parsed;
    })();
@@ -1848,6 +1869,8 @@ window.V33Net = (function(){
 
  async function executeWithFallback(serviceType, inputArg, requestKey, options = {}){
   const providers = ENDPOINTS[serviceType] || [];
+  if(options.skipCache)resetTransientCooldowns();
+  const failures=[];
   const startTime = now();
   const budgetMs = serviceType==='translate'?Math.min(5500,Number(options.totalBudgetMs)||5500):Number(options.totalBudgetMs)||TOTAL_BUDGET_MS;
   const deadline = startTime + budgetMs;
@@ -1869,7 +1892,7 @@ window.V33Net = (function(){
     for(let idx = 0; idx < providers.length; idx++){
      const provider = providers[idx];
      if(externalSignal?.aborted) throw new Error('aborted');
-     if(!isProviderAvailable(provider, charCount)) continue;
+     if(!isProviderAvailable(provider, charCount)){failures.push(provider.id+' '+(checkQuota(provider,charCount)?'暂时冷却':'限流或配额不足'));continue;}
      if(provider.maxCharsPerReq && String(inputArg).length > provider.maxCharsPerReq){
       lastError = new Error('too_long');
       continue;
@@ -1887,7 +1910,7 @@ window.V33Net = (function(){
       if(hasRemainingFallback && availableForProvider < 600){
        break;
       }
-      const attemptCap = hasRemainingFallback ? PRIMARY_TIMEOUT_MS : SINGLE_TIMEOUT_MS;
+      const attemptCap = options.lookup ? 1800 : hasRemainingFallback ? PRIMARY_TIMEOUT_MS : SINGLE_TIMEOUT_MS;
       const timeoutMs = Math.min(attemptCap, Math.max(600, hasRemainingFallback ? availableForProvider : remaining));
 
       let status = 0;
@@ -1905,7 +1928,8 @@ window.V33Net = (function(){
        status = err?.status || 0;
        if(err?.message === 'aborted' || err?.message === 'offline') throw err;
        const stillHasFallback = providers.slice(idx + 1).some(p => isProviderAvailable(p, charCount));
-       if(serviceType!=='translate' && attempt < MAX_RETRIES && shouldRetry(err, status, stillHasFallback)){
+       failures.push(provider.id+' '+emFailure(err));
+       if(serviceType!=='translate' && !options.lookup && attempt < MAX_RETRIES && shouldRetry(err, status, stillHasFallback)){
         const sleepMs = Math.min(RETRY_DELAY_MS, Math.max(0, deadline - now() - (stillHasFallback ? reserveMs : 0) - 600));
         if(sleepMs > 0){
          await new Promise(r => setTimeout(r, sleepMs));
@@ -1920,6 +1944,7 @@ window.V33Net = (function(){
      }
     }
     if(bestPartial) return { data: bestPartial, provider: bestPartial.provider || 'partial' };
+    if(failures.length)throw Object.assign(lastError||Error('quota_exceeded'),{detail:failures.join(' · ')});
     throw lastError || new Error('all_providers_unavailable');
    }finally{
     releaseSlot();
@@ -2022,7 +2047,7 @@ window.V33Net = (function(){
   try{
    const res=await runAttemptWithTimeout(provider,'hello',3000,'probe:memory',null,false);
    return {name,ok:true,status:res.status,latencyMs:now()-t,detail:res.parsed};
-  }catch(e){return {name,ok:false,status:e.status||0,latencyMs:now()-t,detail:e.message}}
+  }catch(e){return {name,ok:false,status:e.status||0,latencyMs:now()-t,detail:emFailure(e)}}
  }
  function mergeDictEntries(primary, secondary){
   if(!primary) return secondary;
@@ -2050,11 +2075,11 @@ window.V33Net = (function(){
   const cached = !options.skipCache ? getCachedDict(w) : null;
   if(cached && (!requireExample || Boolean(cached.example))) return cached;
 
-  const reqKey = (requireExample ? 'dictionary_ex:' : 'dictionary:') + w;
+  const reqKey = (options.lookup?'lookup341:':requireExample ? 'dictionary_ex:' : 'dictionary:') + w;
   const res = await executeWithFallback('dictionary', w, reqKey, {
    ...options,
-   acceptResult: requireExample ? (entry) => Boolean(entry && entry.example) : null,
-   mergePartial: mergeDictEntries
+   acceptResult: options.lookup ? entry=>entry.senses?.length>0 : requireExample ? (entry) => Boolean(entry && entry.example) : null,
+   mergePartial: options.lookup ? (_,next)=>next : mergeDictEntries
   });
   const merged = cached ? mergeDictEntries(cached, res.data) : res.data;
   setCachedDict(w, merged);
@@ -2102,7 +2127,7 @@ window.V33Net = (function(){
 
  function resetTransientCooldowns(){
   for(const h of Object.values(providerHealth)){
-   if(h.lastReason === 'network' || h.lastReason === 'timeout'){
+   if(h.lastReason === 'network' || h.lastReason === 'timeout' || h.lastReason === 'server'){
     h.failures = 0;
     h.cooldownUntil = 0;
    }
@@ -2131,7 +2156,7 @@ window.V33Net = (function(){
    });
   }
   return {
-   version: '3.4.0-PWA',
+   version: '3.5.0',
    online: typeof navigator === 'undefined' ? true : navigator.onLine !== false,
    activeRequests: activeCount,
    queuedRequests: waitQueue.length,
@@ -2167,9 +2192,17 @@ window.V33Net = (function(){
  }
 
  return {
-  version: '3.4.0-PWA',
+  version: '3.5.0',
   ENDPOINTS,
   probeMemory, translate,
+  async probe341(provider){
+   const name=provider.name,t=now(),dict=ENDPOINTS.dictionary.includes(provider);
+   try{
+    const {parsed,status}=await runAttemptWithTimeout(provider,'hello',dict?1800:3000,'probe:'+provider.id,null,false);
+    if(dict&&!parsed.senses?.length)throw Error('empty_entry');
+    return {name,ok:true,status,latencyMs:now()-t,detail:dict?'词性 '+parsed.senses[0].pos+(parsed.senses.some(s=>s.zh)?' · 含中文':' · 需补充中文'):parsed};
+   }catch(e){return {name,ok:false,status:e.status||0,latencyMs:now()-t,detail:emFailure(e)}}
+  },
   lookupDictionary,
   lookupCollocations,
   getCachedWord,
@@ -2701,7 +2734,7 @@ window.V33B = (function(){
  }
 
  return {
-  version: '3.4.0-PWA',
+  version: '3.5.0',
   COLLOCATIONS,
   WORD_FORMS,
   playPronunciation,
@@ -2860,7 +2893,7 @@ let activeLocalDay=today();
 const D42_GRAMMAR_FALLBACK={"grammar1":[{"id":"G1-D42-001","type":"grammar1","title":"Amina at The Community Library","topic":"综合语法","difficulty":"中考","knowledgePoint":"一般过去时、不定式、副词构词、一般过去时被动语态","qualityProfile":"D4.2","formatVersion":2,"parts":["Last Saturday, Amina "," the community library and decided "," with books. Amina worked ",". At the end of the day, several photos "," on the school website."],"blanks":[["visit",["visits","visited","has visited","visiting"],1,"Last Saturday 是明确的过去时间，visit 用一般过去式 visited。",{"skill":"past_tense"}],["help",["help","helping","to help","helped"],2,"decide to do sth.，因此用不定式 to help。",{"skill":"infinitive"}],["careful",["careful","carefully","care","more careful"],1,"修饰动词 worked 需要副词 carefully。",{"skill":"word_formation"}],["share",["shared","are shared","were shared","sharing"],2,"photos 是动作承受者，且叙述过去事件，用 were shared。",{"skill":"passive_voice"}]],"zh":"上周六，Amina参观了社区图书馆，并决定帮助整理图书。Amina工作得很认真。一天结束时，几张照片被分享到学校网站上。","reviewed":true},{"id":"G1-D42-002","type":"grammar1","title":"Leo at The School Garden","topic":"综合语法","difficulty":"中考","knowledgePoint":"一般过去时、介词后动名词、非谓语动词、形容词比较级","qualityProfile":"D4.2","formatVersion":2,"parts":["When Leo "," at the school garden, the volunteers were busy. After "," the instructions, Leo began "," the young trees. The task became much "," with everyone working together."],"blanks":[["arrive",["arrives","arrived","was arriving","has arrived"],1,"When 从句叙述已发生的事件，用一般过去时 arrived。",{"skill":"past_tense"}],["read",["read","reads","reading","to read"],2,"介词 after 后接动名词 reading。",{"skill":"gerund"}],["organize",["organize","organized","organizing","to organizing"],2,"begin doing sth. 表示开始做某事，用 organizing。",{"skill":"gerund"}],["easy",["easy","easier","easily","easiest"],1,"much 修饰比较级，语境表示合作后任务更容易，用 easier。",{"skill":"comparison"}]],"zh":"当Leo到达学校花园时，志愿者们正忙着。读完说明后，Leo开始照料树苗。大家一起工作后，任务变得容易多了。","reviewed":true},{"id":"G1-D42-003","type":"grammar1","title":"Mia at The Science Museum","topic":"综合语法","difficulty":"中考","knowledgePoint":"现在完成进行时、不定式、形副转换、名词变形容词","qualityProfile":"D4.2","formatVersion":2,"parts":["Mia has "," at the science museum for two weeks. The teacher asked everyone "," the models before using them. By working ",", the group finished early and felt "," of its progress."],"blanks":[["work",["worked","works","been working","working"],2,"has been working 与 for two weeks 连用，表示动作从过去持续到现在。",{"skill":"present_perfect_continuous"}],["check",["check","checking","to check","checked"],2,"ask sb. to do sth.，用 to check。",{"skill":"infinitive"}],["patient",["patient","patience","patiently","more patient"],2,"修饰 working 需要副词 patiently。",{"skill":"word_formation"}],["pride",["pride","proud","proudly","prouder"],1,"feel 后接形容词作表语，pride 的形容词是 proud。",{"skill":"word_formation"}]],"zh":"Mia已经在科学博物馆工作了两周。老师要求大家使用模型前先检查。通过耐心合作，小组提前完成任务，并为取得的进步感到自豪。","reviewed":true},{"id":"G1-D42-004","type":"grammar1","title":"Daniel at The Sports Centre","topic":"综合语法","difficulty":"中考","knowledgePoint":"过去进行时、介词后动名词、被动语态、形容词变副词","qualityProfile":"D4.2","formatVersion":2,"parts":["Yesterday, while Daniel "," the equipment, a problem appeared. Instead of "," the task, Daniel tried a new method. The problem was ",", and the activity continued ","."],"blanks":[["prepare",["prepared","was preparing","has prepared","prepares"],1,"while 引导过去某时正在发生的动作，用 was preparing。",{"skill":"past_continuous"}],["stop",["stop","stopped","stopping","to stop"],2,"instead of 后接动名词 stopping。",{"skill":"gerund"}],["solve",["solves","solving","solved","to solve"],2,"problem 与 solve 是被动关系，was 后用过去分词 solved。",{"skill":"passive_voice"}],["smooth",["smooth","smoothly","smoother","smoothness"],1,"修饰动词 continued 需要副词 smoothly。",{"skill":"word_formation"}]],"zh":"昨天，Daniel正在整理器材时出现了一个问题。Daniel没有停止任务，而是尝试了新方法。问题得到解决，活动顺利继续。","reviewed":true},{"id":"G1-D42-005","type":"grammar1","title":"Nora at The Art Room","topic":"综合语法","difficulty":"中考","knowledgePoint":"条件状语从句、一般将来时被动语态、不定式、名词变形容词","qualityProfile":"D4.2","formatVersion":2,"parts":["If Nora "," to the art room next week, more paintings "," before the event. Nora hopes "," the work on time and make the activity more ","."],"blanks":[["return",["returns","will return","returned","returning"],0,"if 条件从句用一般现在时表示将来，主语为第三人称单数，用 returns。",{"skill":"conditional"}],["prepare",["prepare","prepared","will be prepared","are preparing"],2,"主句表示将来且 objects 是动作承受者，用 will be prepared。",{"skill":"future_passive"}],["finish",["finish","finishing","to finish","finished"],2,"hope to do sth.，用 to finish。",{"skill":"infinitive"}],["success",["success","succeed","successful","successfully"],2,"make + 宾语 + 形容词，success 的形容词为 successful。",{"skill":"word_formation"}]],"zh":"如果Nora下周回到美术教室，更多画作将准备就绪。Nora希望按时完成工作，让活动更成功。","reviewed":true},{"id":"G1-D42-006","type":"grammar1","title":"Ethan at The Town Park","topic":"综合语法","difficulty":"中考","knowledgePoint":"一般过去时、不定式、副词构词、一般过去时被动语态","qualityProfile":"D4.2","formatVersion":2,"parts":["Last Saturday, Ethan "," the town park and decided "," with signs. Ethan worked ",". At the end of the day, several photos "," on the school website."],"blanks":[["visit",["visits","visited","has visited","visiting"],1,"Last Saturday 是明确的过去时间，visit 用一般过去式 visited。",{"skill":"past_tense"}],["help",["help","helping","to help","helped"],2,"decide to do sth.，因此用不定式 to help。",{"skill":"infinitive"}],["careful",["careful","carefully","care","more careful"],1,"修饰动词 worked 需要副词 carefully。",{"skill":"word_formation"}],["share",["shared","are shared","were shared","sharing"],2,"photos 是动作承受者，且叙述过去事件，用 were shared。",{"skill":"passive_voice"}]],"zh":"上周六，Ethan参观了城镇公园，并决定帮助安装标牌。Ethan工作得很认真。一天结束时，几张照片被分享到学校网站上。","reviewed":true},{"id":"G1-D42-007","type":"grammar1","title":"Lily at The Music Hall","topic":"综合语法","difficulty":"中考","knowledgePoint":"一般过去时、介词后动名词、非谓语动词、形容词比较级","qualityProfile":"D4.2","formatVersion":2,"parts":["When Lily "," at the music hall, the volunteers were busy. After "," the instructions, Lily began "," the instruments. The task became much "," with everyone working together."],"blanks":[["arrive",["arrives","arrived","was arriving","has arrived"],1,"When 从句叙述已发生的事件，用一般过去时 arrived。",{"skill":"past_tense"}],["read",["read","reads","reading","to read"],2,"介词 after 后接动名词 reading。",{"skill":"gerund"}],["organize",["organize","organized","organizing","to organizing"],2,"begin doing sth. 表示开始做某事，用 organizing。",{"skill":"gerund"}],["easy",["easy","easier","easily","easiest"],1,"much 修饰比较级，语境表示合作后任务更容易，用 easier。",{"skill":"comparison"}]],"zh":"当Lily到达音乐厅时，志愿者们正忙着。读完说明后，Lily开始整理乐器。大家一起工作后，任务变得容易多了。","reviewed":true},{"id":"G1-D42-008","type":"grammar1","title":"Omar at The History Club","topic":"综合语法","difficulty":"中考","knowledgePoint":"现在完成进行时、不定式、形副转换、名词变形容词","qualityProfile":"D4.2","formatVersion":2,"parts":["Omar has "," at the history club for two weeks. The teacher asked everyone "," the old photos before using them. By working ",", the group finished early and felt "," of its progress."],"blanks":[["work",["worked","works","been working","working"],2,"has been working 与 for two weeks 连用，表示动作从过去持续到现在。",{"skill":"present_perfect_continuous"}],["check",["check","checking","to check","checked"],2,"ask sb. to do sth.，用 to check。",{"skill":"infinitive"}],["patient",["patient","patience","patiently","more patient"],2,"修饰 working 需要副词 patiently。",{"skill":"word_formation"}],["pride",["pride","proud","proudly","prouder"],1,"feel 后接形容词作表语，pride 的形容词是 proud。",{"skill":"word_formation"}]],"zh":"Omar已经在历史社团工作了两周。老师要求大家使用老照片前先检查。通过耐心合作，小组提前完成任务，并为取得的进步感到自豪。","reviewed":true},{"id":"G1-D42-009","type":"grammar1","title":"Grace at The Animal Centre","topic":"综合语法","difficulty":"中考","knowledgePoint":"过去进行时、介词后动名词、被动语态、形容词变副词","qualityProfile":"D4.2","formatVersion":2,"parts":["Yesterday, while Grace "," the food boxes, a problem appeared. Instead of "," the task, Grace tried a new method. The problem was ",", and the activity continued ","."],"blanks":[["prepare",["prepared","was preparing","has prepared","prepares"],1,"while 引导过去某时正在发生的动作，用 was preparing。",{"skill":"past_continuous"}],["stop",["stop","stopped","stopping","to stop"],2,"instead of 后接动名词 stopping。",{"skill":"gerund"}],["solve",["solves","solving","solved","to solve"],2,"problem 与 solve 是被动关系，was 后用过去分词 solved。",{"skill":"passive_voice"}],["smooth",["smooth","smoothly","smoother","smoothness"],1,"修饰动词 continued 需要副词 smoothly。",{"skill":"word_formation"}]],"zh":"昨天，Grace正在整理食物箱时出现了一个问题。Grace没有停止任务，而是尝试了新方法。问题得到解决，活动顺利继续。","reviewed":true},{"id":"G1-D42-010","type":"grammar1","title":"Ben at The Reading Room","topic":"综合语法","difficulty":"中考","knowledgePoint":"条件状语从句、一般将来时被动语态、不定式、名词变形容词","qualityProfile":"D4.2","formatVersion":2,"parts":["If Ben "," to the reading room next week, more magazines "," before the event. Ben hopes "," the work on time and make the activity more ","."],"blanks":[["return",["returns","will return","returned","returning"],0,"if 条件从句用一般现在时表示将来，主语为第三人称单数，用 returns。",{"skill":"conditional"}],["prepare",["prepare","prepared","will be prepared","are preparing"],2,"主句表示将来且 objects 是动作承受者，用 will be prepared。",{"skill":"future_passive"}],["finish",["finish","finishing","to finish","finished"],2,"hope to do sth.，用 to finish。",{"skill":"infinitive"}],["success",["success","succeed","successful","successfully"],2,"make + 宾语 + 形容词，success 的形容词为 successful。",{"skill":"word_formation"}]],"zh":"如果Ben下周回到阅览室，更多杂志将准备就绪。Ben希望按时完成工作，让活动更成功。","reviewed":true},{"id":"G1-D42-011","type":"grammar1","title":"Sara at The School Kitchen","topic":"综合语法","difficulty":"中考","knowledgePoint":"一般过去时、不定式、副词构词、一般过去时被动语态","qualityProfile":"D4.2","formatVersion":2,"parts":["Last Saturday, Sara "," the school kitchen and decided "," with healthy meals. Sara worked ",". At the end of the day, several photos "," on the school website."],"blanks":[["visit",["visits","visited","has visited","visiting"],1,"Last Saturday 是明确的过去时间，visit 用一般过去式 visited。",{"skill":"past_tense"}],["help",["help","helping","to help","helped"],2,"decide to do sth.，因此用不定式 to help。",{"skill":"infinitive"}],["careful",["careful","carefully","care","more careful"],1,"修饰动词 worked 需要副词 carefully。",{"skill":"word_formation"}],["share",["shared","are shared","were shared","sharing"],2,"photos 是动作承受者，且叙述过去事件，用 were shared。",{"skill":"passive_voice"}]],"zh":"上周六，Sara参观了学校厨房，并决定帮助准备健康餐。Sara工作得很认真。一天结束时，几张照片被分享到学校网站上。","reviewed":true},{"id":"G1-D42-012","type":"grammar1","title":"Wei at The Robot Lab","topic":"综合语法","difficulty":"中考","knowledgePoint":"一般过去时、介词后动名词、非谓语动词、形容词比较级","qualityProfile":"D4.2","formatVersion":2,"parts":["When Wei "," at the robot lab, the volunteers were busy. After "," the instructions, Wei began "," the small robots. The task became much "," with everyone working together."],"blanks":[["arrive",["arrives","arrived","was arriving","has arrived"],1,"When 从句叙述已发生的事件，用一般过去时 arrived。",{"skill":"past_tense"}],["read",["read","reads","reading","to read"],2,"介词 after 后接动名词 reading。",{"skill":"gerund"}],["organize",["organize","organized","organizing","to organizing"],2,"begin doing sth. 表示开始做某事，用 organizing。",{"skill":"gerund"}],["easy",["easy","easier","easily","easiest"],1,"much 修饰比较级，语境表示合作后任务更容易，用 easier。",{"skill":"comparison"}]],"zh":"当Wei到达机器人实验室时，志愿者们正忙着。读完说明后，Wei开始调试小机器人。大家一起工作后，任务变得容易多了。","reviewed":true},{"id":"G1-D42-013","type":"grammar1","title":"Emma at The River Station","topic":"综合语法","difficulty":"中考","knowledgePoint":"现在完成进行时、不定式、形副转换、名词变形容词","qualityProfile":"D4.2","formatVersion":2,"parts":["Emma has "," at the river station for two weeks. The teacher asked everyone "," the water samples before using them. By working ",", the group finished early and felt "," of its progress."],"blanks":[["work",["worked","works","been working","working"],2,"has been working 与 for two weeks 连用，表示动作从过去持续到现在。",{"skill":"present_perfect_continuous"}],["check",["check","checking","to check","checked"],2,"ask sb. to do sth.，用 to check。",{"skill":"infinitive"}],["patient",["patient","patience","patiently","more patient"],2,"修饰 working 需要副词 patiently。",{"skill":"word_formation"}],["pride",["pride","proud","proudly","prouder"],1,"feel 后接形容词作表语，pride 的形容词是 proud。",{"skill":"word_formation"}]],"zh":"Emma已经在河流监测站工作了两周。老师要求大家使用水样前先检查。通过耐心合作，小组提前完成任务，并为取得的进步感到自豪。","reviewed":true},{"id":"G1-D42-014","type":"grammar1","title":"Jack at The Language Club","topic":"综合语法","difficulty":"中考","knowledgePoint":"过去进行时、介词后动名词、被动语态、形容词变副词","qualityProfile":"D4.2","formatVersion":2,"parts":["Yesterday, while Jack "," the activity cards, a problem appeared. Instead of "," the task, Jack tried a new method. The problem was ",", and the activity continued ","."],"blanks":[["prepare",["prepared","was preparing","has prepared","prepares"],1,"while 引导过去某时正在发生的动作，用 was preparing。",{"skill":"past_continuous"}],["stop",["stop","stopped","stopping","to stop"],2,"instead of 后接动名词 stopping。",{"skill":"gerund"}],["solve",["solves","solving","solved","to solve"],2,"problem 与 solve 是被动关系，was 后用过去分词 solved。",{"skill":"passive_voice"}],["smooth",["smooth","smoothly","smoother","smoothness"],1,"修饰动词 continued 需要副词 smoothly。",{"skill":"word_formation"}]],"zh":"昨天，Jack正在准备活动卡时出现了一个问题。Jack没有停止任务，而是尝试了新方法。问题得到解决，活动顺利继续。","reviewed":true},{"id":"G1-D42-015","type":"grammar1","title":"Hana at The Culture Centre","topic":"综合语法","difficulty":"中考","knowledgePoint":"条件状语从句、一般将来时被动语态、不定式、名词变形容词","qualityProfile":"D4.2","formatVersion":2,"parts":["If Hana "," to the culture centre next week, more festival clothes "," before the event. Hana hopes "," the work on time and make the activity more ","."],"blanks":[["return",["returns","will return","returned","returning"],0,"if 条件从句用一般现在时表示将来，主语为第三人称单数，用 returns。",{"skill":"conditional"}],["prepare",["prepare","prepared","will be prepared","are preparing"],2,"主句表示将来且 objects 是动作承受者，用 will be prepared。",{"skill":"future_passive"}],["finish",["finish","finishing","to finish","finished"],2,"hope to do sth.，用 to finish。",{"skill":"infinitive"}],["success",["success","succeed","successful","successfully"],2,"make + 宾语 + 形容词，success 的形容词为 successful。",{"skill":"word_formation"}]],"zh":"如果Hana下周回到文化中心，更多节庆服装将准备就绪。Hana希望按时完成工作，让活动更成功。","reviewed":true},{"id":"G1-D42-016","type":"grammar1","title":"Tom at The Bus Station","topic":"综合语法","difficulty":"中考","knowledgePoint":"一般过去时、不定式、副词构词、一般过去时被动语态","qualityProfile":"D4.2","formatVersion":2,"parts":["Last Saturday, Tom "," the bus station and decided "," with travel maps. Tom worked ",". At the end of the day, several photos "," on the school website."],"blanks":[["visit",["visits","visited","has visited","visiting"],1,"Last Saturday 是明确的过去时间，visit 用一般过去式 visited。",{"skill":"past_tense"}],["help",["help","helping","to help","helped"],2,"decide to do sth.，因此用不定式 to help。",{"skill":"infinitive"}],["careful",["careful","carefully","care","more careful"],1,"修饰动词 worked 需要副词 carefully。",{"skill":"word_formation"}],["share",["shared","are shared","were shared","sharing"],2,"photos 是动作承受者，且叙述过去事件，用 were shared。",{"skill":"passive_voice"}]],"zh":"上周六，Tom参观了公交站，并决定帮助整理出行地图。Tom工作得很认真。一天结束时，几张照片被分享到学校网站上。","reviewed":true},{"id":"G1-D42-017","type":"grammar1","title":"Ivy at The Health Centre","topic":"综合语法","difficulty":"中考","knowledgePoint":"一般过去时、介词后动名词、非谓语动词、形容词比较级","qualityProfile":"D4.2","formatVersion":2,"parts":["When Ivy "," at the health centre, the volunteers were busy. After "," the instructions, Ivy began "," the posters. The task became much "," with everyone working together."],"blanks":[["arrive",["arrives","arrived","was arriving","has arrived"],1,"When 从句叙述已发生的事件，用一般过去时 arrived。",{"skill":"past_tense"}],["read",["read","reads","reading","to read"],2,"介词 after 后接动名词 reading。",{"skill":"gerund"}],["organize",["organize","organized","organizing","to organizing"],2,"begin doing sth. 表示开始做某事，用 organizing。",{"skill":"gerund"}],["easy",["easy","easier","easily","easiest"],1,"much 修饰比较级，语境表示合作后任务更容易，用 easier。",{"skill":"comparison"}]],"zh":"当Ivy到达健康中心时，志愿者们正忙着。读完说明后，Ivy开始布置海报。大家一起工作后，任务变得容易多了。","reviewed":true},{"id":"G1-D42-018","type":"grammar1","title":"Ryan at The Farm Classroom","topic":"综合语法","difficulty":"中考","knowledgePoint":"现在完成进行时、不定式、形副转换、名词变形容词","qualityProfile":"D4.2","formatVersion":2,"parts":["Ryan has "," at the farm classroom for two weeks. The teacher asked everyone "," the seed packets before using them. By working ",", the group finished early and felt "," of its progress."],"blanks":[["work",["worked","works","been working","working"],2,"has been working 与 for two weeks 连用，表示动作从过去持续到现在。",{"skill":"present_perfect_continuous"}],["check",["check","checking","to check","checked"],2,"ask sb. to do sth.，用 to check。",{"skill":"infinitive"}],["patient",["patient","patience","patiently","more patient"],2,"修饰 working 需要副词 patiently。",{"skill":"word_formation"}],["pride",["pride","proud","proudly","prouder"],1,"feel 后接形容词作表语，pride 的形容词是 proud。",{"skill":"word_formation"}]],"zh":"Ryan已经在农场教室工作了两周。老师要求大家使用种子包前先检查。通过耐心合作，小组提前完成任务，并为取得的进步感到自豪。","reviewed":true},{"id":"G1-D42-019","type":"grammar1","title":"Lucy at The Theatre Room","topic":"综合语法","difficulty":"中考","knowledgePoint":"过去进行时、介词后动名词、被动语态、形容词变副词","qualityProfile":"D4.2","formatVersion":2,"parts":["Yesterday, while Lucy "," the costumes, a problem appeared. Instead of "," the task, Lucy tried a new method. The problem was ",", and the activity continued ","."],"blanks":[["prepare",["prepared","was preparing","has prepared","prepares"],1,"while 引导过去某时正在发生的动作，用 was preparing。",{"skill":"past_continuous"}],["stop",["stop","stopped","stopping","to stop"],2,"instead of 后接动名词 stopping。",{"skill":"gerund"}],["solve",["solves","solving","solved","to solve"],2,"problem 与 solve 是被动关系，was 后用过去分词 solved。",{"skill":"passive_voice"}],["smooth",["smooth","smoothly","smoother","smoothness"],1,"修饰动词 continued 需要副词 smoothly。",{"skill":"word_formation"}]],"zh":"昨天，Lucy正在整理演出服时出现了一个问题。Lucy没有停止任务，而是尝试了新方法。问题得到解决，活动顺利继续。","reviewed":true},{"id":"G1-D42-020","type":"grammar1","title":"Noah at The Safety Club","topic":"综合语法","difficulty":"中考","knowledgePoint":"条件状语从句、一般将来时被动语态、不定式、名词变形容词","qualityProfile":"D4.2","formatVersion":2,"parts":["If Noah "," to the safety club next week, more first-aid kits "," before the event. Noah hopes "," the work on time and make the activity more ","."],"blanks":[["return",["returns","will return","returned","returning"],0,"if 条件从句用一般现在时表示将来，主语为第三人称单数，用 returns。",{"skill":"conditional"}],["prepare",["prepare","prepared","will be prepared","are preparing"],2,"主句表示将来且 objects 是动作承受者，用 will be prepared。",{"skill":"future_passive"}],["finish",["finish","finishing","to finish","finished"],2,"hope to do sth.，用 to finish。",{"skill":"infinitive"}],["success",["success","succeed","successful","successfully"],2,"make + 宾语 + 形容词，success 的形容词为 successful。",{"skill":"word_formation"}]],"zh":"如果Noah下周回到安全社团，更多急救包将准备就绪。Noah希望按时完成工作，让活动更成功。","reviewed":true},{"id":"G1-D42-021","type":"grammar1","title":"Zara at The Weather Station","topic":"综合语法","difficulty":"中考","knowledgePoint":"一般过去时、不定式、副词构词、一般过去时被动语态","qualityProfile":"D4.2","formatVersion":2,"parts":["Last Saturday, Zara "," the weather station and decided "," with daily records. Zara worked ",". At the end of the day, several photos "," on the school website."],"blanks":[["visit",["visits","visited","has visited","visiting"],1,"Last Saturday 是明确的过去时间，visit 用一般过去式 visited。",{"skill":"past_tense"}],["help",["help","helping","to help","helped"],2,"decide to do sth.，因此用不定式 to help。",{"skill":"infinitive"}],["careful",["careful","carefully","care","more careful"],1,"修饰动词 worked 需要副词 carefully。",{"skill":"word_formation"}],["share",["shared","are shared","were shared","sharing"],2,"photos 是动作承受者，且叙述过去事件，用 were shared。",{"skill":"passive_voice"}]],"zh":"上周六，Zara参观了气象站，并决定帮助整理每日记录。Zara工作得很认真。一天结束时，几张照片被分享到学校网站上。","reviewed":true},{"id":"G1-D42-022","type":"grammar1","title":"Eric at The Computer Room","topic":"综合语法","difficulty":"中考","knowledgePoint":"一般过去时、介词后动名词、非谓语动词、形容词比较级","qualityProfile":"D4.2","formatVersion":2,"parts":["When Eric "," at the computer room, the volunteers were busy. After "," the instructions, Eric began "," the learning files. The task became much "," with everyone working together."],"blanks":[["arrive",["arrives","arrived","was arriving","has arrived"],1,"When 从句叙述已发生的事件，用一般过去时 arrived。",{"skill":"past_tense"}],["read",["read","reads","reading","to read"],2,"介词 after 后接动名词 reading。",{"skill":"gerund"}],["organize",["organize","organized","organizing","to organizing"],2,"begin doing sth. 表示开始做某事，用 organizing。",{"skill":"gerund"}],["easy",["easy","easier","easily","easiest"],1,"much 修饰比较级，语境表示合作后任务更容易，用 easier。",{"skill":"comparison"}]],"zh":"当Eric到达计算机教室时，志愿者们正忙着。读完说明后，Eric开始整理学习文件。大家一起工作后，任务变得容易多了。","reviewed":true},{"id":"G1-D42-023","type":"grammar1","title":"May at The Recycling Centre","topic":"综合语法","difficulty":"中考","knowledgePoint":"现在完成进行时、不定式、形副转换、名词变形容词","qualityProfile":"D4.2","formatVersion":2,"parts":["May has "," at the recycling centre for two weeks. The teacher asked everyone "," the plastic bottles before using them. By working ",", the group finished early and felt "," of its progress."],"blanks":[["work",["worked","works","been working","working"],2,"has been working 与 for two weeks 连用，表示动作从过去持续到现在。",{"skill":"present_perfect_continuous"}],["check",["check","checking","to check","checked"],2,"ask sb. to do sth.，用 to check。",{"skill":"infinitive"}],["patient",["patient","patience","patiently","more patient"],2,"修饰 working 需要副词 patiently。",{"skill":"word_formation"}],["pride",["pride","proud","proudly","prouder"],1,"feel 后接形容词作表语，pride 的形容词是 proud。",{"skill":"word_formation"}]],"zh":"May已经在回收中心工作了两周。老师要求大家使用塑料瓶前先检查。通过耐心合作，小组提前完成任务，并为取得的进步感到自豪。","reviewed":true},{"id":"G1-D42-024","type":"grammar1","title":"Sam at The Photo Club","topic":"综合语法","difficulty":"中考","knowledgePoint":"过去进行时、介词后动名词、被动语态、形容词变副词","qualityProfile":"D4.2","formatVersion":2,"parts":["Yesterday, while Sam "," the nature pictures, a problem appeared. Instead of "," the task, Sam tried a new method. The problem was ",", and the activity continued ","."],"blanks":[["prepare",["prepared","was preparing","has prepared","prepares"],1,"while 引导过去某时正在发生的动作，用 was preparing。",{"skill":"past_continuous"}],["stop",["stop","stopped","stopping","to stop"],2,"instead of 后接动名词 stopping。",{"skill":"gerund"}],["solve",["solves","solving","solved","to solve"],2,"problem 与 solve 是被动关系，was 后用过去分词 solved。",{"skill":"passive_voice"}],["smooth",["smooth","smoothly","smoother","smoothness"],1,"修饰动词 continued 需要副词 smoothly。",{"skill":"word_formation"}]],"zh":"昨天，Sam正在整理自然照片时出现了一个问题。Sam没有停止任务，而是尝试了新方法。问题得到解决，活动顺利继续。","reviewed":true},{"id":"G1-D42-025","type":"grammar1","title":"Tina at The School Radio","topic":"综合语法","difficulty":"中考","knowledgePoint":"条件状语从句、一般将来时被动语态、不定式、名词变形容词","qualityProfile":"D4.2","formatVersion":2,"parts":["If Tina "," to the school radio next week, more interview notes "," before the event. Tina hopes "," the work on time and make the activity more ","."],"blanks":[["return",["returns","will return","returned","returning"],0,"if 条件从句用一般现在时表示将来，主语为第三人称单数，用 returns。",{"skill":"conditional"}],["prepare",["prepare","prepared","will be prepared","are preparing"],2,"主句表示将来且 objects 是动作承受者，用 will be prepared。",{"skill":"future_passive"}],["finish",["finish","finishing","to finish","finished"],2,"hope to do sth.，用 to finish。",{"skill":"infinitive"}],["success",["success","succeed","successful","successfully"],2,"make + 宾语 + 形容词，success 的形容词为 successful。",{"skill":"word_formation"}]],"zh":"如果Tina下周回到校园广播站，更多采访笔记将准备就绪。Tina希望按时完成工作，让活动更成功。","reviewed":true}],"grammar2":[{"id":"G2-D42-001","type":"grammar2","title":"Amina Learns Through Practice","topic":"校园生活","difficulty":"中考","knowledgePoint":"现在完成时、动名词、比较级、条件句主将从现","qualityProfile":"D4.2","formatVersion":2,"parts":["Since last month, Amina "," part in activities at the community library. Amina enjoys "," how to manage books. The experience has made Amina "," confident. If the programme continues, Amina "," taking part."],"blanks":[["take",["takes","took","has taken","is taking"],2,"since last month 与现在完成时连用，用 has taken。",{"skill":"present_perfect"}],["learn",["learn","learning","to learning","learned"],1,"enjoy doing sth.，用 learning。",{"skill":"gerund"}],["much",["much","many","more","most"],2,"语境表示比以前更自信，用比较级 more confident。",{"skill":"comparison"}],["keep",["keeps","kept","will keep","has kept"],2,"if 从句用一般现在时，主句用一般将来时 will keep。",{"skill":"conditional"}]],"zh":"从上个月起，Amina一直参加社区图书馆的活动。Amina喜欢学习如何管理图书。这段经历让Amina更加自信。如果项目继续，Amina会继续参加。","reviewed":true},{"id":"G2-D42-002","type":"grammar2","title":"Leo Learns Through Practice","topic":"科技探索","difficulty":"中考","knowledgePoint":"一般过去时被动语态、动名词、非谓语动词、情态动词被动语态","qualityProfile":"D4.2","formatVersion":2,"parts":["Before Leo started at the school garden, the young trees "," in different places. To avoid "," time, Leo suggested "," clear labels. Now everything can "," quickly."],"blanks":[["keep",["kept","were kept","are keeping","have kept"],1,"objects 是动作承受者，叙述过去情况，用 were kept。",{"skill":"passive_voice"}],["waste",["waste","wasted","wasting","to waste"],2,"avoid 后接动名词 wasting。",{"skill":"gerund"}],["use",["use","used","using","to using"],2,"suggest doing sth.，用 using。",{"skill":"gerund"}],["find",["find","found","be found","finding"],2,"情态动词 can 后接被动结构 be found。",{"skill":"modal_passive"}]],"zh":"在Leo开始到学校花园活动之前，树苗被放在不同地方。为了避免浪费时间，Leo建议使用清晰标签。现在所有东西都能很快找到。","reviewed":true},{"id":"G2-D42-003","type":"grammar2","title":"Mia Learns Through Practice","topic":"环境保护","difficulty":"中考","knowledgePoint":"used to、动词不定式、介词后动名词、形容词变副词","qualityProfile":"D4.2","formatVersion":2,"parts":["Mia used to "," nervous when speaking at the science museum. The coach encouraged Mia "," short reports. After "," several times, Mia spoke more "," than before."],"blanks":[["feel",["felt","feeling","feel","to feel"],2,"used to do sth. 后接动词原形 feel。",{"skill":"verb_form"}],["give",["give","giving","to give","gave"],2,"encourage sb. to do sth.，用 to give。",{"skill":"infinitive"}],["practice",["practice","practised","practising","to practise"],2,"介词 after 后接动名词 practising。",{"skill":"gerund"}],["clear",["clear","clearly","clearer","clearest"],1,"修饰动词 spoke 需要副词 clearly。",{"skill":"word_formation"}]],"zh":"Mia过去在科学博物馆发言时常感到紧张。教练鼓励Mia做简短汇报。练习几次后，Mia说得比以前更清楚了。","reviewed":true},{"id":"G2-D42-004","type":"grammar2","title":"Daniel Learns Through Practice","topic":"健康运动","difficulty":"中考","knowledgePoint":"过去完成时、使役结构中的动词原形、副词构词、不规则比较级","qualityProfile":"D4.2","formatVersion":2,"parts":["By the time the activity began, Daniel "," all the equipment. Being well prepared helped the team "," calmly. Everyone was surprised by how "," the problem was handled, and the final result was "," than expected."],"blanks":[["check",["checked","has checked","had checked","was checking"],2,"by the time + 过去事件，先发生的动作使用过去完成时 had checked。",{"skill":"past_perfect"}],["work",["worked","working","to work","work"],3,"help sb. do sth. 可用省略 to 的动词原形 work。",{"skill":"bare_infinitive"}],["quick",["quick","quickly","quicker","quickness"],1,"修饰 was handled 需要副词 quickly。",{"skill":"word_formation"}],["good",["good","well","better","best"],2,"than expected 提示比较级，good 的比较级为 better。",{"skill":"comparison"}]],"zh":"活动开始前，Daniel已经检查完所有器材。充分准备帮助团队冷静工作。大家都惊讶于问题得到迅速处理，最终结果比预期更好。","reviewed":true},{"id":"G2-D42-005","type":"grammar2","title":"Nora Learns Through Practice","topic":"文化旅行","difficulty":"中考","knowledgePoint":"情态动词被动语态、不定式、介词后动名词、名词变形容词","qualityProfile":"D4.2","formatVersion":2,"parts":["The teacher said that the paintings should "," before the activity. Nora volunteered "," them and completed the job without "," for help. The teacher thanked Nora for being so ","."],"blanks":[["test",["test","tested","be tested","testing"],2,"should 后接被动结构 be tested。",{"skill":"modal_passive"}],["check",["check","checking","to check","checked"],2,"volunteer to do sth.，用 to check。",{"skill":"infinitive"}],["ask",["ask","asked","asking","to ask"],2,"介词 without 后接动名词 asking。",{"skill":"gerund"}],["responsibility",["responsibility","responsible","responsibly","more responsibly"],1,"be 后接形容词作表语，responsibility 的形容词为 responsible。",{"skill":"word_formation"}]],"zh":"老师说活动前应该测试画作。Nora主动检查，并在没有求助的情况下完成了工作。老师感谢Nora如此负责。","reviewed":true},{"id":"G2-D42-006","type":"grammar2","title":"Ethan Learns Through Practice","topic":"校园生活","difficulty":"中考","knowledgePoint":"现在完成时、动名词、比较级、条件句主将从现","qualityProfile":"D4.2","formatVersion":2,"parts":["Since last month, Ethan "," part in activities at the town park. Ethan enjoys "," how to manage signs. The experience has made Ethan "," confident. If the programme continues, Ethan "," taking part."],"blanks":[["take",["takes","took","has taken","is taking"],2,"since last month 与现在完成时连用，用 has taken。",{"skill":"present_perfect"}],["learn",["learn","learning","to learning","learned"],1,"enjoy doing sth.，用 learning。",{"skill":"gerund"}],["much",["much","many","more","most"],2,"语境表示比以前更自信，用比较级 more confident。",{"skill":"comparison"}],["keep",["keeps","kept","will keep","has kept"],2,"if 从句用一般现在时，主句用一般将来时 will keep。",{"skill":"conditional"}]],"zh":"从上个月起，Ethan一直参加城镇公园的活动。Ethan喜欢学习如何管理标牌。这段经历让Ethan更加自信。如果项目继续，Ethan会继续参加。","reviewed":true},{"id":"G2-D42-007","type":"grammar2","title":"Lily Learns Through Practice","topic":"科技探索","difficulty":"中考","knowledgePoint":"一般过去时被动语态、动名词、非谓语动词、情态动词被动语态","qualityProfile":"D4.2","formatVersion":2,"parts":["Before Lily started at the music hall, the instruments "," in different places. To avoid "," time, Lily suggested "," clear labels. Now everything can "," quickly."],"blanks":[["keep",["kept","were kept","are keeping","have kept"],1,"objects 是动作承受者，叙述过去情况，用 were kept。",{"skill":"passive_voice"}],["waste",["waste","wasted","wasting","to waste"],2,"avoid 后接动名词 wasting。",{"skill":"gerund"}],["use",["use","used","using","to using"],2,"suggest doing sth.，用 using。",{"skill":"gerund"}],["find",["find","found","be found","finding"],2,"情态动词 can 后接被动结构 be found。",{"skill":"modal_passive"}]],"zh":"在Lily开始到音乐厅活动之前，乐器被放在不同地方。为了避免浪费时间，Lily建议使用清晰标签。现在所有东西都能很快找到。","reviewed":true},{"id":"G2-D42-008","type":"grammar2","title":"Omar Learns Through Practice","topic":"环境保护","difficulty":"中考","knowledgePoint":"used to、动词不定式、介词后动名词、形容词变副词","qualityProfile":"D4.2","formatVersion":2,"parts":["Omar used to "," nervous when speaking at the history club. The coach encouraged Omar "," short reports. After "," several times, Omar spoke more "," than before."],"blanks":[["feel",["felt","feeling","feel","to feel"],2,"used to do sth. 后接动词原形 feel。",{"skill":"verb_form"}],["give",["give","giving","to give","gave"],2,"encourage sb. to do sth.，用 to give。",{"skill":"infinitive"}],["practice",["practice","practised","practising","to practise"],2,"介词 after 后接动名词 practising。",{"skill":"gerund"}],["clear",["clear","clearly","clearer","clearest"],1,"修饰动词 spoke 需要副词 clearly。",{"skill":"word_formation"}]],"zh":"Omar过去在历史社团发言时常感到紧张。教练鼓励Omar做简短汇报。练习几次后，Omar说得比以前更清楚了。","reviewed":true},{"id":"G2-D42-009","type":"grammar2","title":"Grace Learns Through Practice","topic":"健康运动","difficulty":"中考","knowledgePoint":"过去完成时、使役结构中的动词原形、副词构词、不规则比较级","qualityProfile":"D4.2","formatVersion":2,"parts":["By the time the activity began, Grace "," all the food boxes. Being well prepared helped the team "," calmly. Everyone was surprised by how "," the problem was handled, and the final result was "," than expected."],"blanks":[["check",["checked","has checked","had checked","was checking"],2,"by the time + 过去事件，先发生的动作使用过去完成时 had checked。",{"skill":"past_perfect"}],["work",["worked","working","to work","work"],3,"help sb. do sth. 可用省略 to 的动词原形 work。",{"skill":"bare_infinitive"}],["quick",["quick","quickly","quicker","quickness"],1,"修饰 was handled 需要副词 quickly。",{"skill":"word_formation"}],["good",["good","well","better","best"],2,"than expected 提示比较级，good 的比较级为 better。",{"skill":"comparison"}]],"zh":"活动开始前，Grace已经检查完所有食物箱。充分准备帮助团队冷静工作。大家都惊讶于问题得到迅速处理，最终结果比预期更好。","reviewed":true},{"id":"G2-D42-010","type":"grammar2","title":"Ben Learns Through Practice","topic":"文化旅行","difficulty":"中考","knowledgePoint":"情态动词被动语态、不定式、介词后动名词、名词变形容词","qualityProfile":"D4.2","formatVersion":2,"parts":["The teacher said that the magazines should "," before the activity. Ben volunteered "," them and completed the job without "," for help. The teacher thanked Ben for being so ","."],"blanks":[["test",["test","tested","be tested","testing"],2,"should 后接被动结构 be tested。",{"skill":"modal_passive"}],["check",["check","checking","to check","checked"],2,"volunteer to do sth.，用 to check。",{"skill":"infinitive"}],["ask",["ask","asked","asking","to ask"],2,"介词 without 后接动名词 asking。",{"skill":"gerund"}],["responsibility",["responsibility","responsible","responsibly","more responsibly"],1,"be 后接形容词作表语，responsibility 的形容词为 responsible。",{"skill":"word_formation"}]],"zh":"老师说活动前应该测试杂志。Ben主动检查，并在没有求助的情况下完成了工作。老师感谢Ben如此负责。","reviewed":true},{"id":"G2-D42-011","type":"grammar2","title":"Sara Learns Through Practice","topic":"校园生活","difficulty":"中考","knowledgePoint":"现在完成时、动名词、比较级、条件句主将从现","qualityProfile":"D4.2","formatVersion":2,"parts":["Since last month, Sara "," part in activities at the school kitchen. Sara enjoys "," how to manage healthy meals. The experience has made Sara "," confident. If the programme continues, Sara "," taking part."],"blanks":[["take",["takes","took","has taken","is taking"],2,"since last month 与现在完成时连用，用 has taken。",{"skill":"present_perfect"}],["learn",["learn","learning","to learning","learned"],1,"enjoy doing sth.，用 learning。",{"skill":"gerund"}],["much",["much","many","more","most"],2,"语境表示比以前更自信，用比较级 more confident。",{"skill":"comparison"}],["keep",["keeps","kept","will keep","has kept"],2,"if 从句用一般现在时，主句用一般将来时 will keep。",{"skill":"conditional"}]],"zh":"从上个月起，Sara一直参加学校厨房的活动。Sara喜欢学习如何管理健康餐。这段经历让Sara更加自信。如果项目继续，Sara会继续参加。","reviewed":true},{"id":"G2-D42-012","type":"grammar2","title":"Wei Learns Through Practice","topic":"科技探索","difficulty":"中考","knowledgePoint":"一般过去时被动语态、动名词、非谓语动词、情态动词被动语态","qualityProfile":"D4.2","formatVersion":2,"parts":["Before Wei started at the robot lab, the small robots "," in different places. To avoid "," time, Wei suggested "," clear labels. Now everything can "," quickly."],"blanks":[["keep",["kept","were kept","are keeping","have kept"],1,"objects 是动作承受者，叙述过去情况，用 were kept。",{"skill":"passive_voice"}],["waste",["waste","wasted","wasting","to waste"],2,"avoid 后接动名词 wasting。",{"skill":"gerund"}],["use",["use","used","using","to using"],2,"suggest doing sth.，用 using。",{"skill":"gerund"}],["find",["find","found","be found","finding"],2,"情态动词 can 后接被动结构 be found。",{"skill":"modal_passive"}]],"zh":"在Wei开始到机器人实验室活动之前，小机器人被放在不同地方。为了避免浪费时间，Wei建议使用清晰标签。现在所有东西都能很快找到。","reviewed":true},{"id":"G2-D42-013","type":"grammar2","title":"Emma Learns Through Practice","topic":"环境保护","difficulty":"中考","knowledgePoint":"used to、动词不定式、介词后动名词、形容词变副词","qualityProfile":"D4.2","formatVersion":2,"parts":["Emma used to "," nervous when speaking at the river station. The coach encouraged Emma "," short reports. After "," several times, Emma spoke more "," than before."],"blanks":[["feel",["felt","feeling","feel","to feel"],2,"used to do sth. 后接动词原形 feel。",{"skill":"verb_form"}],["give",["give","giving","to give","gave"],2,"encourage sb. to do sth.，用 to give。",{"skill":"infinitive"}],["practice",["practice","practised","practising","to practise"],2,"介词 after 后接动名词 practising。",{"skill":"gerund"}],["clear",["clear","clearly","clearer","clearest"],1,"修饰动词 spoke 需要副词 clearly。",{"skill":"word_formation"}]],"zh":"Emma过去在河流监测站发言时常感到紧张。教练鼓励Emma做简短汇报。练习几次后，Emma说得比以前更清楚了。","reviewed":true},{"id":"G2-D42-014","type":"grammar2","title":"Jack Learns Through Practice","topic":"健康运动","difficulty":"中考","knowledgePoint":"过去完成时、使役结构中的动词原形、副词构词、不规则比较级","qualityProfile":"D4.2","formatVersion":2,"parts":["By the time the activity began, Jack "," all the activity cards. Being well prepared helped the team "," calmly. Everyone was surprised by how "," the problem was handled, and the final result was "," than expected."],"blanks":[["check",["checked","has checked","had checked","was checking"],2,"by the time + 过去事件，先发生的动作使用过去完成时 had checked。",{"skill":"past_perfect"}],["work",["worked","working","to work","work"],3,"help sb. do sth. 可用省略 to 的动词原形 work。",{"skill":"bare_infinitive"}],["quick",["quick","quickly","quicker","quickness"],1,"修饰 was handled 需要副词 quickly。",{"skill":"word_formation"}],["good",["good","well","better","best"],2,"than expected 提示比较级，good 的比较级为 better。",{"skill":"comparison"}]],"zh":"活动开始前，Jack已经检查完所有活动卡。充分准备帮助团队冷静工作。大家都惊讶于问题得到迅速处理，最终结果比预期更好。","reviewed":true},{"id":"G2-D42-015","type":"grammar2","title":"Hana Learns Through Practice","topic":"文化旅行","difficulty":"中考","knowledgePoint":"情态动词被动语态、不定式、介词后动名词、名词变形容词","qualityProfile":"D4.2","formatVersion":2,"parts":["The teacher said that the festival clothes should "," before the activity. Hana volunteered "," them and completed the job without "," for help. The teacher thanked Hana for being so ","."],"blanks":[["test",["test","tested","be tested","testing"],2,"should 后接被动结构 be tested。",{"skill":"modal_passive"}],["check",["check","checking","to check","checked"],2,"volunteer to do sth.，用 to check。",{"skill":"infinitive"}],["ask",["ask","asked","asking","to ask"],2,"介词 without 后接动名词 asking。",{"skill":"gerund"}],["responsibility",["responsibility","responsible","responsibly","more responsibly"],1,"be 后接形容词作表语，responsibility 的形容词为 responsible。",{"skill":"word_formation"}]],"zh":"老师说活动前应该测试节庆服装。Hana主动检查，并在没有求助的情况下完成了工作。老师感谢Hana如此负责。","reviewed":true},{"id":"G2-D42-016","type":"grammar2","title":"Tom Learns Through Practice","topic":"校园生活","difficulty":"中考","knowledgePoint":"现在完成时、动名词、比较级、条件句主将从现","qualityProfile":"D4.2","formatVersion":2,"parts":["Since last month, Tom "," part in activities at the bus station. Tom enjoys "," how to manage travel maps. The experience has made Tom "," confident. If the programme continues, Tom "," taking part."],"blanks":[["take",["takes","took","has taken","is taking"],2,"since last month 与现在完成时连用，用 has taken。",{"skill":"present_perfect"}],["learn",["learn","learning","to learning","learned"],1,"enjoy doing sth.，用 learning。",{"skill":"gerund"}],["much",["much","many","more","most"],2,"语境表示比以前更自信，用比较级 more confident。",{"skill":"comparison"}],["keep",["keeps","kept","will keep","has kept"],2,"if 从句用一般现在时，主句用一般将来时 will keep。",{"skill":"conditional"}]],"zh":"从上个月起，Tom一直参加公交站的活动。Tom喜欢学习如何管理出行地图。这段经历让Tom更加自信。如果项目继续，Tom会继续参加。","reviewed":true},{"id":"G2-D42-017","type":"grammar2","title":"Ivy Learns Through Practice","topic":"科技探索","difficulty":"中考","knowledgePoint":"一般过去时被动语态、动名词、非谓语动词、情态动词被动语态","qualityProfile":"D4.2","formatVersion":2,"parts":["Before Ivy started at the health centre, the posters "," in different places. To avoid "," time, Ivy suggested "," clear labels. Now everything can "," quickly."],"blanks":[["keep",["kept","were kept","are keeping","have kept"],1,"objects 是动作承受者，叙述过去情况，用 were kept。",{"skill":"passive_voice"}],["waste",["waste","wasted","wasting","to waste"],2,"avoid 后接动名词 wasting。",{"skill":"gerund"}],["use",["use","used","using","to using"],2,"suggest doing sth.，用 using。",{"skill":"gerund"}],["find",["find","found","be found","finding"],2,"情态动词 can 后接被动结构 be found。",{"skill":"modal_passive"}]],"zh":"在Ivy开始到健康中心活动之前，海报被放在不同地方。为了避免浪费时间，Ivy建议使用清晰标签。现在所有东西都能很快找到。","reviewed":true},{"id":"G2-D42-018","type":"grammar2","title":"Ryan Learns Through Practice","topic":"环境保护","difficulty":"中考","knowledgePoint":"used to、动词不定式、介词后动名词、形容词变副词","qualityProfile":"D4.2","formatVersion":2,"parts":["Ryan used to "," nervous when speaking at the farm classroom. The coach encouraged Ryan "," short reports. After "," several times, Ryan spoke more "," than before."],"blanks":[["feel",["felt","feeling","feel","to feel"],2,"used to do sth. 后接动词原形 feel。",{"skill":"verb_form"}],["give",["give","giving","to give","gave"],2,"encourage sb. to do sth.，用 to give。",{"skill":"infinitive"}],["practice",["practice","practised","practising","to practise"],2,"介词 after 后接动名词 practising。",{"skill":"gerund"}],["clear",["clear","clearly","clearer","clearest"],1,"修饰动词 spoke 需要副词 clearly。",{"skill":"word_formation"}]],"zh":"Ryan过去在农场教室发言时常感到紧张。教练鼓励Ryan做简短汇报。练习几次后，Ryan说得比以前更清楚了。","reviewed":true},{"id":"G2-D42-019","type":"grammar2","title":"Lucy Learns Through Practice","topic":"健康运动","difficulty":"中考","knowledgePoint":"过去完成时、使役结构中的动词原形、副词构词、不规则比较级","qualityProfile":"D4.2","formatVersion":2,"parts":["By the time the activity began, Lucy "," all the costumes. Being well prepared helped the team "," calmly. Everyone was surprised by how "," the problem was handled, and the final result was "," than expected."],"blanks":[["check",["checked","has checked","had checked","was checking"],2,"by the time + 过去事件，先发生的动作使用过去完成时 had checked。",{"skill":"past_perfect"}],["work",["worked","working","to work","work"],3,"help sb. do sth. 可用省略 to 的动词原形 work。",{"skill":"bare_infinitive"}],["quick",["quick","quickly","quicker","quickness"],1,"修饰 was handled 需要副词 quickly。",{"skill":"word_formation"}],["good",["good","well","better","best"],2,"than expected 提示比较级，good 的比较级为 better。",{"skill":"comparison"}]],"zh":"活动开始前，Lucy已经检查完所有演出服。充分准备帮助团队冷静工作。大家都惊讶于问题得到迅速处理，最终结果比预期更好。","reviewed":true},{"id":"G2-D42-020","type":"grammar2","title":"Noah Learns Through Practice","topic":"文化旅行","difficulty":"中考","knowledgePoint":"情态动词被动语态、不定式、介词后动名词、名词变形容词","qualityProfile":"D4.2","formatVersion":2,"parts":["The teacher said that the first-aid kits should "," before the activity. Noah volunteered "," them and completed the job without "," for help. The teacher thanked Noah for being so ","."],"blanks":[["test",["test","tested","be tested","testing"],2,"should 后接被动结构 be tested。",{"skill":"modal_passive"}],["check",["check","checking","to check","checked"],2,"volunteer to do sth.，用 to check。",{"skill":"infinitive"}],["ask",["ask","asked","asking","to ask"],2,"介词 without 后接动名词 asking。",{"skill":"gerund"}],["responsibility",["responsibility","responsible","responsibly","more responsibly"],1,"be 后接形容词作表语，responsibility 的形容词为 responsible。",{"skill":"word_formation"}]],"zh":"老师说活动前应该测试急救包。Noah主动检查，并在没有求助的情况下完成了工作。老师感谢Noah如此负责。","reviewed":true},{"id":"G2-D42-021","type":"grammar2","title":"Zara Learns Through Practice","topic":"校园生活","difficulty":"中考","knowledgePoint":"现在完成时、动名词、比较级、条件句主将从现","qualityProfile":"D4.2","formatVersion":2,"parts":["Since last month, Zara "," part in activities at the weather station. Zara enjoys "," how to manage daily records. The experience has made Zara "," confident. If the programme continues, Zara "," taking part."],"blanks":[["take",["takes","took","has taken","is taking"],2,"since last month 与现在完成时连用，用 has taken。",{"skill":"present_perfect"}],["learn",["learn","learning","to learning","learned"],1,"enjoy doing sth.，用 learning。",{"skill":"gerund"}],["much",["much","many","more","most"],2,"语境表示比以前更自信，用比较级 more confident。",{"skill":"comparison"}],["keep",["keeps","kept","will keep","has kept"],2,"if 从句用一般现在时，主句用一般将来时 will keep。",{"skill":"conditional"}]],"zh":"从上个月起，Zara一直参加气象站的活动。Zara喜欢学习如何管理每日记录。这段经历让Zara更加自信。如果项目继续，Zara会继续参加。","reviewed":true},{"id":"G2-D42-022","type":"grammar2","title":"Eric Learns Through Practice","topic":"科技探索","difficulty":"中考","knowledgePoint":"一般过去时被动语态、动名词、非谓语动词、情态动词被动语态","qualityProfile":"D4.2","formatVersion":2,"parts":["Before Eric started at the computer room, the learning files "," in different places. To avoid "," time, Eric suggested "," clear labels. Now everything can "," quickly."],"blanks":[["keep",["kept","were kept","are keeping","have kept"],1,"objects 是动作承受者，叙述过去情况，用 were kept。",{"skill":"passive_voice"}],["waste",["waste","wasted","wasting","to waste"],2,"avoid 后接动名词 wasting。",{"skill":"gerund"}],["use",["use","used","using","to using"],2,"suggest doing sth.，用 using。",{"skill":"gerund"}],["find",["find","found","be found","finding"],2,"情态动词 can 后接被动结构 be found。",{"skill":"modal_passive"}]],"zh":"在Eric开始到计算机教室活动之前，学习文件被放在不同地方。为了避免浪费时间，Eric建议使用清晰标签。现在所有东西都能很快找到。","reviewed":true},{"id":"G2-D42-023","type":"grammar2","title":"May Learns Through Practice","topic":"环境保护","difficulty":"中考","knowledgePoint":"used to、动词不定式、介词后动名词、形容词变副词","qualityProfile":"D4.2","formatVersion":2,"parts":["May used to "," nervous when speaking at the recycling centre. The coach encouraged May "," short reports. After "," several times, May spoke more "," than before."],"blanks":[["feel",["felt","feeling","feel","to feel"],2,"used to do sth. 后接动词原形 feel。",{"skill":"verb_form"}],["give",["give","giving","to give","gave"],2,"encourage sb. to do sth.，用 to give。",{"skill":"infinitive"}],["practice",["practice","practised","practising","to practise"],2,"介词 after 后接动名词 practising。",{"skill":"gerund"}],["clear",["clear","clearly","clearer","clearest"],1,"修饰动词 spoke 需要副词 clearly。",{"skill":"word_formation"}]],"zh":"May过去在回收中心发言时常感到紧张。教练鼓励May做简短汇报。练习几次后，May说得比以前更清楚了。","reviewed":true},{"id":"G2-D42-024","type":"grammar2","title":"Sam Learns Through Practice","topic":"健康运动","difficulty":"中考","knowledgePoint":"过去完成时、使役结构中的动词原形、副词构词、不规则比较级","qualityProfile":"D4.2","formatVersion":2,"parts":["By the time the activity began, Sam "," all the nature pictures. Being well prepared helped the team "," calmly. Everyone was surprised by how "," the problem was handled, and the final result was "," than expected."],"blanks":[["check",["checked","has checked","had checked","was checking"],2,"by the time + 过去事件，先发生的动作使用过去完成时 had checked。",{"skill":"past_perfect"}],["work",["worked","working","to work","work"],3,"help sb. do sth. 可用省略 to 的动词原形 work。",{"skill":"bare_infinitive"}],["quick",["quick","quickly","quicker","quickness"],1,"修饰 was handled 需要副词 quickly。",{"skill":"word_formation"}],["good",["good","well","better","best"],2,"than expected 提示比较级，good 的比较级为 better。",{"skill":"comparison"}]],"zh":"活动开始前，Sam已经检查完所有自然照片。充分准备帮助团队冷静工作。大家都惊讶于问题得到迅速处理，最终结果比预期更好。","reviewed":true},{"id":"G2-D42-025","type":"grammar2","title":"Tina Learns Through Practice","topic":"文化旅行","difficulty":"中考","knowledgePoint":"情态动词被动语态、不定式、介词后动名词、名词变形容词","qualityProfile":"D4.2","formatVersion":2,"parts":["The teacher said that the interview notes should "," before the activity. Tina volunteered "," them and completed the job without "," for help. The teacher thanked Tina for being so ","."],"blanks":[["test",["test","tested","be tested","testing"],2,"should 后接被动结构 be tested。",{"skill":"modal_passive"}],["check",["check","checking","to check","checked"],2,"volunteer to do sth.，用 to check。",{"skill":"infinitive"}],["ask",["ask","asked","asking","to ask"],2,"介词 without 后接动名词 asking。",{"skill":"gerund"}],["responsibility",["responsibility","responsible","responsibly","more responsibly"],1,"be 后接形容词作表语，responsibility 的形容词为 responsible。",{"skill":"word_formation"}]],"zh":"老师说活动前应该测试采访笔记。Tina主动检查，并在没有求助的情况下完成了工作。老师感谢Tina如此负责。","reviewed":true}]};
 window.V33Bank = (() => {
  const STORAGE_KEY = 'englishMasterRemoteBank_v1';
- const APP_FORMAL_VERSION = '3.4.0-PWA';
+ const APP_FORMAL_VERSION = '3.5.0';
  const SUPPORTED_SCHEMA_VERSION = 1;
  const MODULE_KEYS = ['vocab', 'collocations', 'readings', 'fills', 'grammar1', 'grammar2', 'daily_grammar'];
  const ALLOWED_DIFFICULTY = new Set(['基础', '中考', '拔高']);
@@ -3425,11 +3458,11 @@ window.V33Bank = (() => {
   const pendingMods = store.pending?.modules || {};
   const pendingCount = MODULE_KEYS.reduce((sum, k) => sum + (Array.isArray(pendingMods[k]) ? pendingMods[k].length : 0), 0);
   return {
-   version: '3.4.0-PWA',
+   version: '3.5.0',
    configured: REMOTE_SOURCES.length > 0,
    sources: getSources(),
    status: store.status || (REMOTE_SOURCES.length ? 'configured' : 'unconfigured'),
-   bankVersion: store.active?.bankVersion || '内置离线 V3.4.0-PWA',
+   bankVersion: store.active?.bankVersion || '内置离线 V3.5.0',
    pendingVersion: store.pending?.bankVersion || '',
    pendingCount,
    remoteCount,
@@ -3512,10 +3545,10 @@ window.V33Bank = (() => {
   });
 
   results.push(await V33Net.probeMemory());
-  results.push(await probeJson('Google GTX 翻译', 'https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=zh-CN&dt=t&q=hello', d => Array.isArray(d?.[0]) && d[0][0]?.[0] ? ('内容有效: ' + String(d[0][0][0]).slice(0, 16)) : ''));
-  results.push(await probeJson('FreeDictionaryAPI', 'https://freedictionaryapi.com/api/v1/entries/en/hello?translations=true', d => Array.isArray(d?.entries) && d.entries.length ? ('词条有效 (' + d.entries.length + ')') : ''));
-  results.push(await probeJson('OpenDictionary', 'https://api.opendictionary.dev/api/v2/entries/en/hello', d => Array.isArray(d) ? (d[0]?.meanings ? ('词条有效 (' + d[0].meanings.length + '词性)') : '') : ((Array.isArray(d?.entries) && d.entries.length) || d?.word ? '词条有效' : '')));
-  results.push(await probeJson('DictionaryAPI.dev', 'https://api.dictionaryapi.dev/api/v2/entries/en/hello', d => Array.isArray(d) && d[0]?.meanings ? ('词条有效 (' + d[0].meanings.length + '词性)') : ''));
+  // Exercise production parsers and quota checks instead of a schema-only probe.
+  for(const provider of [V33Net.ENDPOINTS.translate[1],...V33Net.ENDPOINTS.dictionary]){
+   results.push(await V33Net.probe341(provider));
+  }
   results.push(await probeJson('Datamuse 搭配', 'https://api.datamuse.com/words?ml=happy&max=3', d => Array.isArray(d) && d.length && d[0]?.word ? ('内容有效 (' + d.length + '条)') : ''));
   results.push(await probeAudio('有道美音直连播放', 'https://dict.youdao.com/dictvoice?audio=hello&type=2'));
 
@@ -3558,7 +3591,7 @@ window.V33Bank = (() => {
    : '';
 
   el.innerHTML = '<div class="v33cBankTop"><span class="v33cBankTitle">远程题库状态</span><span class="v33cBankBadge ' + badgeCls + '">' + badgeText + '</span></div>'
-   + '<div class="v33cBankMeta">当前生效：' + (st.remoteCount ? '内置 V3.4.0-PWA + 远程 ' + st.bankVersion + '（新增 ' + st.remoteCount + ' 项）' : '内置离线 V3.4.0-PWA') + (st.pendingVersion ? ' · 待生效：' + st.pendingVersion + '（次日06:00启用）' : '') + ' · 最近同步：' + formatTime(st.lastSuccessAt) + '</div>'
+   + '<div class="v33cBankMeta">当前生效：' + (st.remoteCount ? '内置 V3.5.0 + 远程 ' + st.bankVersion + '（新增 ' + st.remoteCount + ' 项）' : '内置离线 V3.5.0') + (st.pendingVersion ? ' · 待生效：' + st.pendingVersion + '（次日06:00启用）' : '') + ' · 最近同步：' + formatTime(st.lastSuccessAt) + '</div>'
    + '<div class="v33cBankMeta" style="margin-top:2px">每日 06:00（北京时间）自动检查；当天已分配试题完整快照锁定，新题库次日生效。' + (st.lastError ? ' 最近提示：' + escAttr(st.lastError) : '') + '</div>'
    + connHtml
    + '<div class="v33cBankCfg">'
@@ -3572,7 +3605,7 @@ window.V33Bank = (() => {
    + ((st.remoteCount || st.pendingVersion) ? '<button class="btn" style="padding:5px 10px;font-size:11px" onclick="V33Bank.clearBankCache()">清除远程缓存</button>' : '')
    + '<button class="btn" style="padding:5px 10px;font-size:11px" onclick="V33Bank.runDiagnostics()">一键联网与功能诊断</button>'
    + '</div></div>'
-   + (lastDiagReport ? '<div id="v33eDiagResult" class="v33cBankMeta" style="margin-top:8px;padding:8px;border-radius:10px;background:rgba(15,23,42,.04);line-height:1.55"><b>V3.4.0-PWA 诊断结果（' + lastDiagReport.time + '）</b> <button type="button" class="v33bAudioBtn" style="margin-left:6px" onclick="V33B.playPronunciation(\'hello\',this)">🔊 试听美音</button><br>' + lastDiagReport.results.map(r => (r.ok ? '✓ ' : '✗ ') + escAttr(r.name) + '：' + escAttr(r.detail) + (r.latencyMs ? ' (' + r.latencyMs + 'ms)' : '')).join('<br>') + '</div>' : '');
+   + (lastDiagReport ? '<div id="v33eDiagResult" class="v33cBankMeta" style="margin-top:8px;padding:8px;border-radius:10px;background:rgba(15,23,42,.04);line-height:1.55"><b>V3.5.0 诊断结果（' + lastDiagReport.time + '）</b> <button type="button" class="v33bAudioBtn" style="margin-left:6px" onclick="V33B.playPronunciation(\'hello\',this)">🔊 试听美音</button><br>' + lastDiagReport.results.map(r => (r.ok ? '✓ ' : '✗ ') + escAttr(r.name) + '：' + escAttr(r.detail) + (r.latencyMs ? ' (' + r.latencyMs + 'ms)' : '')).join('<br>') + '</div>' : '');
  }
 
  // Initialize persisted sources & promote any ready pending bank on startup
@@ -4485,7 +4518,7 @@ window.V33Coach = (() => {
  }
 
  return {
-  version: '3.4.0-PWA',
+  version: '3.5.0',
   KP_TAXONOMY,
   SPACED_INTERVALS,
   normalizeKnowledgePoint,
@@ -4538,6 +4571,40 @@ const readingSets=[
 ];
 const grammarSets=[{"parts": ["Last Saturday, our class ", " a small science museum. We arrived ", " nine o’clock and met a friendly guide. She showed us many ", " machines. One machine could turn sunlight ", " electricity. We listened ", " because the guide explained everything clearly. After lunch, we worked ", " groups to build paper bridges. My bridge was ", " than before after I changed its shape. I felt proud ", " my team. We learned that trying again is important ", " we want to solve problems. It was one of the ", " school trips I have ever had."], "blanks": [["visit", ["visit", "visited", "visiting", "visits"], 1, "last Saturday 表示过去时间，动词用过去式 visited。"], ["", ["at", "in", "on", "by"], 0, "具体钟点前使用介词 at。"], ["interest", ["interest", "interested", "interesting", "interestingly"], 2, "修饰 machines 用形容词 interesting。"], ["", ["for", "of", "into", "with"], 2, "turn ... into ... 表示把……转化为……。"], ["careful", ["careful", "carefully", "care", "careless"], 1, "修饰动词 listened 应使用副词 carefully。"], ["", ["on", "at", "for", "in"], 3, "work in groups 表示分组合作。"], ["strong", ["strong", "strongest", "stronger", "strongly"], 2, "than 是比较级标志，选择 stronger。"], ["", ["of", "at", "for", "with"], 0, "be proud of 表示为……感到自豪。"], ["", ["if", "but", "although", "or"], 0, "if 引导条件状语从句。"], ["good", ["better", "best", "well", "good"], 1, "one of the + 形容词最高级 + 复数名词。"]]}, {"parts": ["Every morning, Anna walks ", " school with her brother. One day, they found a small bird ", " beside the road. It seemed too weak ", " fly. Anna asked a teacher ", " help. The teacher ", " a box and put the bird inside. They kept it in a quiet place ", " gave it some water. Two days later, the bird became ", ". Anna was happy ", " see it fly away. She now pays more attention ", " animals around her. She believes everyone can make ", " difference through small acts of kindness."], "blanks": [["", ["to", "for", "at", "from"], 0, "walk to school。"], ["lie", ["lies", "lying", "lay", "to lie"], 1, "find ... doing 表示发现……正在做某事。"], ["", ["for", "with", "to", "of"], 2, "too ... to ... 固定结构。"], ["", ["with", "for", "to", "at"], 1, "ask somebody for help。"], ["bring", ["brings", "bringing", "brought", "bring"], 2, "过去发生的事情，使用 brought。"], ["", ["but", "or", "because", "and"], 3, "and 连接两个并列动作。"], ["healthy", ["health", "healthier", "healthiest", "healthily"], 1, "became healthier 表示身体变得更健康。"], ["", ["to", "of", "at", "for"], 0, "be happy to do sth.。"], ["", ["with", "to", "on", "for"], 1, "pay attention to。"], ["", ["the", "an", "a", "/"], 2, "make a difference。"]]}, {"parts": ["Reading is one of the ", " habits for students. My friend Ben used to spend much time ", " games. Last year, his teacher advised him ", " for twenty minutes every evening. At first, Ben found it difficult ", " he was often tired. However, he chose a book ", " short stories and read a little each day. After several weeks, he became ", " in reading than before. He also learned how to express ", " clearly. Now he shares books ", " his classmates, and they often talk ", " what they have read. Ben believes that learning becomes easier ", " we keep practising."], "blanks": [["useful", ["useful", "more useful", "most useful", "usefully"], 2, "one of the + 最高级 + 复数名词。"], ["", ["play", "playing", "played", "to play"], 1, "spend time doing sth.。"], ["read", ["read", "reading", "to read", "reads"], 2, "advise sb. to do sth.。"], ["", ["because", "so", "but", "or"], 0, "because 表示原因。"], ["", ["on", "with", "for", "of"], 1, "a book with short stories。"], ["interested", ["interested", "more interested", "most interested", "interesting"], 1, "than before 对应比较级。"], ["he", ["him", "his", "himself", "he"], 2, "express oneself 表示表达自己。"], ["", ["with", "at", "in", "of"], 0, "share ... with ...。"], ["", ["at", "about", "for", "on"], 1, "talk about 表示谈论。"], ["", ["unless", "if", "although", "until"], 1, "if 引导条件状语从句。"]]}];
 const fillSets=[{"bank":["nervous","advice","simple","practice","noticed","instead","carefully","finally"],"parts":["Last month, our teacher gave us a speaking task. At first, I felt "," because I was afraid of mistakes. My partner gave me useful ",". She told me to begin with "," sentences. We decided to "," after school every day. A week later, I "," that my English was improving. "," of translating every word, I tried to think in English. I listened "," to my own pronunciation. On presentation day, I "," raised my hand and spoke confidently."],"answers":["nervous","advice","simple","practice","noticed","instead","carefully","finally"],"why":["feel nervous 表示感到紧张。","advice 是不可数名词，表示建议。","simple 修饰名词 sentences。","decide to do sth. 决定做某事。","过去时 noticed 表示注意到。","instead of 表示代替、而不是。","carefully 是副词，修饰 listened。","finally 表示最终、终于。"]},{"bank":["although","joined","local","collect","reduce","encouraged","reusable","during"],"parts":["Our school held a Green Week. "," it rained on Monday, many students still "," the activities. One group visited a "," park to "," plastic bottles. Another group learned how to "," food waste. Teachers "," us to bring "," water bottles. "," the week, we learned that small actions could protect the environment."],"answers":["although","joined","local","collect","reduce","encouraged","reusable","during"],"why":["Although 引导让步状语从句。","join activities 表示参加活动。","local 表示当地的。","to 后接动词原形 collect。","reduce food waste 表示减少食物浪费。","encourage sb. to do sth.。","reusable 表示可重复使用的。","during the week 表示在这一周期间。"]},{"bank":["information","whether","independent","develop","especially","decision","online","protect"],"parts":["Students can find useful "," on the Internet, but they should check "," it is true. To become "," learners, they need to "," good study habits. It is "," important to compare different sources before making a ",". Students must also be careful about the details they share ",". Learning to "," private information is an important online skill."],"answers":["information","whether","independent","develop","especially","decision","online","protect"],"why":["information 是不可数名词。","whether 表示是否。","independent learners 独立学习者。","develop habits 养成习惯。","especially 是副词，修饰 important。","make a decision 做决定。","online 表示在网上。","protect private information 保护个人信息。"]}];
+// Curated mappings for the frozen bank. Leave lexical nouns and adjectives intact.
+const fillRoots=Object.create(null);
+for(const pair of `dug:dig broke:break broken:break built:build felt:feel forgot:forget known:know misunderstood:misunderstand rang:ring taken:take wrote:write further:far less:little earlier:early easier:easy cheaper:cheap closer:close cooler:cool fairer:fair harder:hard higher:high lighter:light lower:low nearer:near quieter:quiet shorter:short sooner:soon easily:easy necessarily:necessary angrily:angry families:family memories:memory stories:story factories:factory copies:copy shelves:shelf tomatoes:tomato brushes:brush sketches:sketch boxes:box wishes:wish speeches:speech studied:study trapped:trap stopped:stop overlapped:overlap running:run walking:walk disturbed:disturb disturbing:disturb touching:touch welcoming:welcome missing:miss misleading:mislead`.split(' ')){
+ const [form,base]=pair.split(':');fillRoots[form]=base;
+}
+for(const [suffix,forms] of [
+ ['ly','beautifully calmly carefully carelessly clearly closely especially exactly finally gradually immediately kindly loudly neatly openly patiently politely properly quickly quietly regularly safely slowly smoothly successfully tightly'],
+ ['d','agreed appreciated balanced changed celebrated compared completed continued divided donated encouraged excluded improved moved noticed observed placed recognised refused released relieved resumed shared updated'],
+ ['ed','appeared belonged borrowed checked cheered delayed discovered discussed displayed enjoyed filled installed interrupted joined lowered needed offered recorded reflected reopened showed sorted started suspected tested watered'],
+ ['s','amounts angles answers arrows backgrounds balls changes characters coins colours combinations comments contacts containers costs costumes cracks crossings customers decorations descriptions details devices documents donors drawers edges entrances examples exercises exits expressions factors findings footprints forecasts friends guests habitats headings hints hours ideas images ingredients instructions kilos labels legs lessons letters lights lines materials meals measurements minutes mountains movements needs notes numbers objects opinions paintings parents partners parts passwords paths photographs pieces prices prints puzzles questions reasons repairs reports resources results roots rules sections seeds sentences shapes sheets shoes signs snacks speakers stairs stems steps subjects suggestions symbols tasks translations trees triangles umbrellas updates vegetables visitors visits websites weeds words workers worms writers']
+])for(const form of forms.split(' '))fillRoots[form]=form.slice(0,-suffix.length);
+function root341(word){return fillRoots[word]||word}
+function chip341(data,word){
+ if(data.bank.includes('watered')&&data.bank.includes('water')){
+  if(word==='watered')return 'water (v.)';
+  if(word==='water')return 'water (n.)';
+ }
+ return root341(word);
+}
+let typed341={};
+function restoreFill341(data,draft){
+ fillPlacement={};typed341={};
+ const bank=data.bank.map(w=>chip341(data,w));
+ data.answers.forEach((_,i)=>{
+  const old=draft?.[i],word=draft.forms341?old:chip341(data,old);
+  if(!bank.includes(word)||Object.values(fillPlacement).includes(word))return;
+  fillPlacement[i]=word;
+  typed341[i]=String(draft.forms341?draft.forms341[i]??'':old);
+ });
+}
+function grade341(x,i){
+ return '<div class="reviewItem"><b>第 '+(i+1)+' 空</b><div class="'+(x.ok?'yes341':'no341')+'">'+(x.ok?'✓':'✗')+' 你的答案：'+escapeHtml(x.selected||'未作答')+'</div><b class="yes341">正确答案：'+escapeHtml(x.answer)+'</b><div class="muted">解析：'+escapeHtml(x.why||'')+'</div></div>';
+}
+
 let fillPlacement={};
 function localDayNumber(){
  return studyDayNumber();
@@ -4664,6 +4731,72 @@ function markDictWords(t){
  return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
  .replace(/([A-Za-z]+(?:['’][A-Za-z]+)?)/g,'<span class="dictWord" data-dict="$1" onclick="openDict(this.dataset.dict,event)">$1</span>');
 }
+const verifiedGloss={
+ bottom:'n. 底部；底端　adj. 最下面的',sample:'n. 样品；样本　v. 取样；品尝',
+ stand:'n. 支架；底座；摊位；立场　v. 站立；忍受',dig:'v. 挖掘',dug:'v. 挖掘（dig 的过去式、过去分词）',
+ light:'adj. 轻的；明亮的　n. 光；灯　v. 点燃',wind:'n. 风　v. 缠绕；蜿蜒',
+ bank:'n. 银行；河岸',plant:'n. 植物；工厂　v. 种植',record:'n. 记录；唱片　v. 记录；录制',
+ careful:'adj. 仔细的；小心的',carefully:'adv. 仔细地；谨慎地',easier:'adj. 更容易的（easy 的比较级）'
+};
+function autoGloss(c){return ['联网翻译缓存','自动释义补全'].includes(c?.source)}
+function emFailure(e){
+ if(e.status===429||e.status===403||/quota|rate_limit/.test(e.message))return '限流或配额不足';
+ if(e.name==='SyntaxError'||/schema|parse/.test(e.message))return '解析失败';
+ if(e.status===404||/empty|invalid_translation/.test(e.message))return '无有效结果';
+ if(/timeout|budget/.test(e.message))return '超时';
+ return e.message==='offline'?'离线':e.status?'服务错误 '+e.status:'网络失败';
+}
+async function lookup341(w,sentence){
+ const local=dictionarySearch(w);
+ const key=w==='stands'?'stand':local?.item?.lemma||(['inflection','irregular'].includes(local?.kind)?local.key:w);
+ const manual=local?.kind==='custom'&&!autoGloss(local.item);
+ const fixed=verifiedGloss[key];
+ const trusted=local&&!['related','cached'].includes(local.kind)&&!autoGloss(local.item)&&validD31Meaning(local.item.translation);
+ const gloss=fixed||(trusted&&!manual?local.item.translation:'');
+ const contextual=w==='stands'&&/\b(their|our|these|the) stands (were|are) too light\b/i.test(sentence);
+ const text=[],sources=[];
+ if(contextual)text.push('本句优先 · n. 支架；底座（复数）');
+ let phonetic='',failure='离线';
+ if(navigator.onLine!==false){
+  try{
+   const start=Date.now();
+   const entry=await V33Net.lookupDictionary(key,{skipCache:true,lookup:true,totalBudgetMs:5400});
+   if(!entry.senses?.length)throw Error('empty_entry');
+   const senses=entry.senses,zh=senses.filter(a=>a.zh);
+   phonetic=entry.phonetic;
+   sources.push(entry.provider);
+   const pos=[...new Set(senses.map(a=>a.pos))].join(' / ');
+   if(fixed)text.push(fixed);
+   text.push('联网词性 · '+pos);
+   for(const a of zh.slice(0,4))text.push(a.pos+' · '+a.zh);
+   if(!fixed&&gloss)text.push('本地补充 · '+gloss);
+   if(!zh.length&&!gloss){
+    const a=senses[0],left=6500-(Date.now()-start);
+    if(left<600)throw Error('timeout');
+    const tr=await publicTranslate(a.definition,{skipCache:true,totalBudgetMs:left});
+    if(!validD31Meaning(tr))throw Error('invalid_translation');
+    text.push(a.pos+' · '+tr+'（英文释义机译）');
+   }
+   if(zh.length&&!fixed&&!manual){
+    const translation=zh.slice(0,4).map(a=>a.pos+' · '+a.zh).join('；');
+    V33Net.setWordMeta(w,{gloss341:translation,glossSource341:entry.provider});
+   }
+   if(gloss)sources.push(fixed?'核校英汉词库':local.item.source);
+  }catch(e){failure=e.detail||emFailure(e);sources.length=0}
+ }
+ if(!sources.length){
+  sources.push(failure);
+  if(gloss){if(!text.includes(gloss))text.push(gloss);sources.push(fixed?'核校英汉词库':local.item.source)}
+  else if(!manual){
+   const cached=V33Net.getWordMeta(w);
+   if(!validD31Meaning(cached?.gloss341))throw Object.assign(Error('empty_entry'),{detail:failure});
+   text.push(cached.gloss341);sources.push('已缓存词典 '+cached.glossSource341);
+  }
+ }
+ if(manual){sources.push('个人词条');text.push('个人释义 · '+local.item.translation)}
+ return {key,kind:'exact',item:{translation:text.join('\n'),phonetic,lemma:key===w?'':key,source:sources.filter(Boolean).join(' · ')}};
+}
+
 function builtInReadingDict(){
  const map=new Map();
  for(const line of OFFLINE_DICTIONARY_LINES.split('\n')){
@@ -4671,6 +4804,7 @@ function builtInReadingDict(){
  }
  // Preserve existing project vocabulary translations with their original parts of speech.
  for(const r of VOCAB_BANK){if(r[0]&&r[1]&&r[2])map.set(r[0].toLowerCase(),{translation:r[1]+' '+r[2],phonetic:'',source:'原有学习词库'});}
+ for(const [word,translation] of Object.entries(verifiedGloss))map.set(word,{translation,source:'核校英汉词库'});
  for(const [form,lemma] of Object.entries(OFFLINE_INFLECTION_LEMMAS)){
   if(!map.has(form)&&map.has(lemma))map.set(form,{...map.get(lemma),lemma,source:'离线词形映射'});
  }
@@ -4689,12 +4823,14 @@ function dictVariants(w){
 const COMMON_IRREGULAR_FORMS={went:'go',gone:'go',took:'take',taken:'take',made:'make',did:'do',done:'do',wrote:'write',written:'write',read:'read',spoke:'speak',spoken:'speak',bought:'buy',brought:'bring',thought:'think',taught:'teach',caught:'catch',found:'find',felt:'feel',left:'leave',kept:'keep',held:'hold',met:'meet',saw:'see',seen:'see',gave:'give',given:'give',came:'come',became:'become',began:'begin',begun:'begin',ran:'run',swam:'swim',swum:'swim',ate:'eat',eaten:'eat',drank:'drink',drunk:'drink',slept:'sleep',stood:'stand',understood:'understand',grew:'grow',grown:'grow',flew:'fly',flown:'fly',knew:'know',known:'know',lost:'lose',built:'build',sent:'send',spent:'spend',chose:'choose',chosen:'choose',broke:'break',broken:'break',fell:'fall',fallen:'fall',drew:'draw',drawn:'draw',wore:'wear',worn:'wear',forgot:'forget',forgotten:'forget',led:'lead',rode:'ride',ridden:'ride',paid:'pay',said:'say',children:'child',people:'person',teeth:'tooth',feet:'foot',mice:'mouse',men:'man',women:'woman',geese:'goose',oxen:'ox',better:'good',best:'good',worse:'bad',worst:'bad',more:'many',most:'many',less:'little',least:'little'};
 const DERIVATION_SUFFIXES=[['fully','ful'],['lessly','less'],['ability','able'],['ibility','ible'],['ation','ate'],['ization','ize'],['isation','ise'],['tion','t'],['sion','d'],['ment',''],['ness',''],['ity',''],['ful',''],['less',''],['ly',''],['ive',''],['able',''],['ible',''],['er',''],['or','']];
 function validD31Meaning(x){return typeof x==='string'&&/[\u3400-\u9fff]/.test(x)&&!/(暂无|待补全|自行补充|可在记词本中补充|正在查询|联网失败|相关词根|翻译失败|MYMEMORY WARNING)/i.test(x);}
-function d31Meaning(w){const v=state.wordbook?.[w],c=state.customDictionary?.[w],m=dictionarySearch(w);return [v?.meaning,c?.translation,m?.kind!=='related'?m?.item?.translation:'',WORDMAP[w]?.[2]].find(validD31Meaning)||'';}
+function d31Meaning(w){const v=state.wordbook?.[w],c=state.customDictionary?.[w],m=dictionarySearch(w);return [w==='sample'&&v?.meaning==='息'&&c?.source!=='手动收录'?verifiedGloss.sample:v?.meaning,verifiedGloss[w]&&autoGloss(c)?verifiedGloss[w]:c?.translation,m?.kind!=='related'?m?.item?.translation:'',WORDMAP[w]?.[2]].find(validD31Meaning)||'';}
 function dictionarySearch(w){
  const map=loadDict(),token=String(w||'').toLowerCase().replace(/[’]/g,"'").replace(/^[^a-z]+|[^a-z]+$/g,'');
  if(!token)return null;
- if(state.customDictionary?.[token]&&validD31Meaning(state.customDictionary[token].translation)&&state.customDictionary[token].source!=='联网翻译缓存')return {key:token,item:state.customDictionary[token],kind:'custom'};
+ if(state.customDictionary?.[token]&&(!verifiedGloss[token]||!autoGloss(state.customDictionary[token]))&&validD31Meaning(state.customDictionary[token].translation)&&state.customDictionary[token].source!=='联网翻译缓存')return {key:token,item:state.customDictionary[token],kind:'custom'};
  if(map.has(token))return {key:token,item:map.get(token),kind:'exact'};
+ const saved341=V33Net.getWordMeta(token);
+ if(validD31Meaning(saved341?.gloss341))return {key:token,item:{translation:saved341.gloss341,source:'已缓存词典 '+saved341.glossSource341},kind:'dictionary'};
  if(state.translationCache?.words?.[token])return {key:token,item:state.translationCache.words[token],kind:'cached'};
  const netCached=V33Net.getCachedWord(token);if(netCached&&netCached.translation)return {key:token,item:{word:token,partOfSpeech:netCached.partOfSpeech||'',phonetic:netCached.phonetic||'',translation:netCached.translation,meaning:netCached.translation,example:netCached.example||'',source:netCached.source||'联网翻译缓存'},kind:'cached'};
  const ir=COMMON_IRREGULAR_FORMS[token];if(ir&&map.has(ir))return {key:ir,item:map.get(ir),kind:'irregular'};
@@ -4734,8 +4870,8 @@ async function c31TranslateContext(text,token,localOnly=false){
  const local=findFullSentenceTranslation(text);if(local?.translation){zh.textContent=local.translation;return;}
  if(localOnly){zh.textContent='暂无离线译文';retry.hidden=false;return;}
  zh.textContent='正在联网翻译原句…';retry.onclick=()=>c31TranslateContext(text,token);
- try{const result=await publicTranslate(text);if(token!==dictRequest)return;zh.textContent=result;}
- catch(_){if(token!==dictRequest)return;zh.textContent='暂时无法翻译，可联网后重试。';retry.hidden=false;}
+ try{const result=await publicTranslate(text,{skipCache:true});if(token!==dictRequest)return;zh.textContent=result;}
+ catch(e){if(token!==dictRequest)return;zh.textContent='原句翻译失败 · '+(e.detail||emFailure(e));retry.hidden=false;}
 }
 async function openDict(word,event){
  if(window.getSelection&&String(window.getSelection()).trim().length>1)return;
@@ -4751,17 +4887,21 @@ async function openDict(word,event){
  document.getElementById('dictMeta').textContent='离线英汉词库';
  document.getElementById('dictMeaning').textContent='正在查找……';document.getElementById('dictOnlineBtn').disabled=false;document.getElementById('dictOnlineBtn').textContent='重新尝试联网翻译';document.getElementById('c31WordExtras').hidden=true;document.getElementById('c31WordExtras').open=false;document.getElementById('c31ExtrasContent').textContent='';c31TranslateContext(contextSentence,token);
  document.getElementById('dictExternal').href='https://www.youdao.com/result?word='+encodeURIComponent(word)+'&lang=en';
+ await translateCurrentWordOnline();
+}
+async function translateCurrentWordOnline(){
+ const w=window.currentDictionaryWord,token=dictRequest,contextSentence=window.currentWordContextSentence||'';
+ const button=document.getElementById('dictOnlineBtn');
+ if(!w||button.disabled)return;
+ button.disabled=true;button.textContent='查词中…';
+ const meta=document.getElementById('dictMeta'),body=document.getElementById('dictMeaning');
+ meta.textContent=navigator.onLine?'正在查询联网词典…':'离线查询';
  try{
-  const entries=await loadDict();if(token!==dictRequest)return;
-  let match=dictionarySearch(w),key=match?.key,item=match?.item;
-  if(!item||match.kind==='related'){
-   document.getElementById('dictMeta').textContent='离线未收录 · 正在自动联网补全';
-   try{const translated=await publicTranslate(w);if(token!==dictRequest)return;item={word:w,partOfSpeech:'',translation:translated,meaning:translated,example:'',source:'联网翻译缓存'};match={key:w,item,kind:'cached'};key=w;}catch(e){if(token!==dictRequest)return;if(match&&match.kind==='related'){document.getElementById('dictMeta').textContent='离线未收录完整词条 · 已回退词根参考';document.getElementById('dictMeaning').textContent=dictExplanation(match,w);return;}document.getElementById('dictMeta').textContent='离线未收录 · 联网补全失败';document.getElementById('dictMeaning').textContent='暂时没有可靠释义。可以加入记词本后自行补充。';return;}
-  }
-  const lemma=item.lemma||(key&&key!==w?key:w);
-  document.getElementById('dictMeta').textContent='离线英汉词库'+(key!==w?' · '+(match.kind==='related'?'相关词根 ':'词形还原 ')+key:'')+(item.phonetic?' · /'+item.phonetic+'/':'');
-  const context=(event&&event.target&&event.target.closest('.article,.grammarPassage,.fillPassage,.qtitle,.option,.clozeQuestion')?.textContent)||'';
-  const normalizedContext=(contextSentence||context).replace(/\s+/g,' ');
+  const match=await lookup341(w,contextSentence);
+  if(token!==dictRequest)return;
+  const {key,item}=match,lemma=item.lemma||key;
+  meta.textContent=item.source+(item.phonetic?' · /'+item.phonetic+'/':'');
+  const normalizedContext=contextSentence.replace(/\s+/g,' ');
   const rules=V21_CONTEXT_SENSES[key]||V21_CONTEXT_SENSES[w]||[];
   const matched=rules.find(([pattern])=>pattern.split('|').some(x=>normalizedContext.toLowerCase().includes(x.toLowerCase())));
   const blocks=[];
@@ -4791,21 +4931,12 @@ async function openDict(word,event){
   }
   document.getElementById('dictMeaning').innerHTML=blocks.join('');
   if(item.lemma)document.getElementById('dictMeta').textContent+=' · 词形还原：'+item.lemma;
- }catch(e){if(token!==dictRequest)return;document.getElementById('dictMeta').textContent='词典读取失败';document.getElementById('dictMeaning').textContent='词库初始化出现异常，请重新打开页面。';}
+ }catch(e){if(token===dictRequest){meta.textContent=e.detail||emFailure(e);body.textContent='暂无可靠中文释义，请重试或手动收录。'}}
+ finally{if(token===dictRequest){button.disabled=false;button.textContent='重新联网查词'}}
 }
 function closeDict(){dictRequest++;V33B.stopPronunciation();document.getElementById('dictShade').style.display='none';document.getElementById('dictPopup').style.display='none';}
 async function publicTranslate(text,options){
  return V33Net.translate(text,options);
-}
-async function translateCurrentWordOnline(){
- const w=String(window.currentDictionaryWord||'').toLowerCase(),token=dictRequest;if(!w)return;
- const btn=document.getElementById('dictOnlineBtn');btn.disabled=true;btn.textContent='正在联网翻译…';
- try{
-  const translated=await publicTranslate(w);
-  if(token!==dictRequest||String(window.currentDictionaryWord||'').toLowerCase()!==w)return;
-  document.getElementById('dictMeta').textContent='联网补全 · 已保存为本机离线词条';document.getElementById('dictMeaning').textContent=translated;showToast('翻译已缓存，下次可离线查询');
- }catch(e){if(token===dictRequest&&String(window.currentDictionaryWord||'').toLowerCase()===w){document.getElementById('dictMeta').textContent='联网翻译失败';showToast('网络或翻译服务暂时不可用，可在记词本手动录入');}}
- finally{if(token===dictRequest){btn.disabled=false;btn.textContent='重新联网翻译并更新缓存';}}
 }
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeDict();});
 
@@ -4834,6 +4965,7 @@ const sentenceMap=new Map(Object.entries({...SENTENCE_TRANSLATIONS,...V21_ADDITI
 function selectedEnglish(){const sel=window.getSelection&&window.getSelection();if(!sel||sel.isCollapsed)return '';const t=sel.toString().trim();if(!/[a-z]{2}/i.test(t))return '';const anchor=sel.anchorNode&&sel.anchorNode.parentElement;const focus=sel.focusNode&&sel.focusNode.parentElement;if(!anchor||!focus||!anchor.closest('.article,.fillPassage,.grammarPassage,.qtitle,.option,.fillBank')||!focus.closest('.article,.fillPassage,.grammarPassage,.qtitle,.option,.fillBank'))return '';return t;}
 function findFullSentenceTranslation(text){
  const n=normalizeSentence(text).toLowerCase();
+ if(/^their stands were too light in the wind[.!]?$/.test(n))return {translation:'他们的支架在风中显得太轻了。',source:'核校原句'};
  const netSentence=V33Net.getCachedSentence(n);if(netSentence?.translation)return {translation:netSentence.translation,source:'本机缓存的联网翻译'};
  const cached=state.translationCache?.sentences?.[n];if(cached)return {translation:cached,source:'本机缓存的联网翻译'};
  if(sentenceMap.has(n))return {translation:sentenceMap.get(n),source:'已内置的整句中文译文'};
@@ -4875,18 +5007,18 @@ async function translateSelectedOnline(){
    for(const p of parts){
     if(token!==sentenceReqToken||window.currentSelectedEnglish!==text)return;
     const localP=findFullSentenceTranslation(p);
-    out.push(localP?localP.translation:await publicTranslate(p));
+    out.push(localP?localP.translation:await publicTranslate(p,{skipCache:true}));
    }
    translated=out.join('');
   }else{
-   translated=await publicTranslate(text);
+   translated=await publicTranslate(text,{skipCache:true});
   }
   if(token!==sentenceReqToken||window.currentSelectedEnglish!==text)return;
   document.getElementById('sentenceResult').textContent=translated;document.getElementById('sentenceMethod').textContent='联网翻译 · 已保存到本机缓存，下次离线可用';showToast('句子翻译已保存');
  }catch(e){
   if(token!==sentenceReqToken||window.currentSelectedEnglish!==text)return;
   document.getElementById('sentenceResult').textContent='暂时无法完成翻译，请稍后重试。';document.getElementById('emSentenceRetry').hidden=false;
-  document.getElementById('sentenceMethod').textContent='联网翻译失败，请检查网络或稍后再试';
+  document.getElementById('sentenceMethod').textContent=e.detail||emFailure(e);
  }
 }
 function closeSentenceTranslation(){sentenceReqToken++;document.getElementById('sentenceShade').style.display='none';document.getElementById('sentencePopup').style.display='none';}
@@ -4976,21 +5108,21 @@ function renderExercise(type){
   }
   const b=document.createElement('button');b.className='secondary';b.textContent='回看已完成的题目和答案';b.onclick=()=>reviewHub(type);container.appendChild(b);
   return;}
- const data=exerciseData(type,index);
+ const data=replayState?.type==='f'&&type==='f'&&replayState.article||exerciseData(type,index);
  let body='';
  if(type==='r'||type==='c'){
   body=(type==='r'?magazineReading(data):`<div class="muted">阅读短文，结合上下文选择答案</div><article class="article" style="font-size:14px">${data.passage}</article>`);
   body+=data.qs.map((q,i)=>`<div class="question"><div class="qtitle">${i+1}. ${markDictWords(q[0])}</div>${q[1].map((o,j)=>`<label class="option"><input type="radio" name="${type}_${index}_${i}" value="${j}">${String.fromCharCode(65+j)}. ${markDictWords(o)}</label>`).join('')}<div class="feedback" id="${type}fb${i}"></div></div>`).join('');
  }else{
   fillPlacement={};selectedFillWord=null;fillInteractionLocked=false;emLookupMode=false;
-  body=`<div class="fillIntro">参照新疆中考短文选词填空：先通读全文，再从词库选词；每词限用一次。此为${data.answers.length}空日常训练，真题通常设10至11空。点击词语后点空格，或拖动词语填入。</div>
-  <div class="emFillHead"><b>WORD BANK · 词库</b><button type="button" class="emLookup" id="emLookup" aria-pressed="false" onclick="emToggleLookup()">查词</button></div><div class="fillBank emBank" id="fillBank">${data.bank.map(w=>`<button type="button" class="dragWord" data-word="${escapeHtml(w)}">${escapeHtml(w)}</button>`).join('')}</div>
-  <article class="fillPassage">${data.parts.map((p,i)=>`${markDictWords(p)}${i<data.answers.length?`<span class="fillSlot empty" data-slot="${i}" data-num="${i+1}"></span>`:''}`).join('').replace(/(\.\s+)(?=[A-Z])/g,'$1<wbr>')}</article>
+  body=`<div class="fillIntro">参照新疆中考短文选词填空：先通读全文，再从词库选词；每词限用一次。此为${data.answers.length}空日常训练，真题通常设10至11空。点击或拖动原形到空格，再输入文中所需词形。点击已选原形可撤销。</div>
+  <div class="emFillHead"><b>WORD BANK · 词库</b><button type="button" class="emLookup" id="emLookup" aria-pressed="false" onclick="emToggleLookup()">查词</button></div><div class="fillBank emBank" id="fillBank">${data.bank.map(w=>chip341(data,w)).map(w=>`<button type="button" class="dragWord" data-word="${escapeHtml(w)}">${escapeHtml(w)}</button>`).join('')}</div>
+  <article class="fillPassage">${data.parts.map((p,i)=>`${markDictWords(p)}${i<data.answers.length?`<span class="pair341"><span class="fillSlot empty" data-slot="${i}" data-num="${i+1}"></span><input hidden maxlength="60" aria-label="第${i+1}空词形" placeholder="输入词形" autocomplete="off" spellcheck="false" autocapitalize="off"></span>`:''}`).join('').replace(/(\.\s+)(?=[A-Z])/g,'$1<wbr>')}</article>
   <div class="fillResult" id="fillResult"></div>`;
  }
  container.innerHTML=`<div class="row" style="display:flex;justify-content:space-between;align-items:center"><b>第 ${index+1} / ${exerciseTotal(type)} 篇 · ${escapeHtml(data.title||'阅读训练')}</b><span class="muted">每日 06:00 更新</span></div><div class="progress" style="margin:10px 0 14px"><i style="width:${index/exerciseTotal(type)*100}%"></i></div>${body}<div class="actions"><button class="primary" onclick="submitExercise('${type}')">提交本篇答案</button></div>`;
  if(!replayState&&reviewList(type).length){const b=document.createElement('button');b.className='secondary';b.textContent='回看已完成的题目';b.onclick=()=>reviewHub(type);container.appendChild(b);}
- if(type==='f'){fillPlacement=(replayState?.type===type?replayState.answers:readDraft(type,index));initFillDrag();}
+ if(type==='f'){restoreFill341(data,replayState?.type===type?replayState.answers:readDraft(type,index));initFillDrag();}
  else {const stored=replayState?.type===type?replayState.answers:readDraft(type,index);Object.entries(stored||{}).forEach(([j,v])=>{const input=container.querySelector('input[name="'+type+'_'+index+'_'+j+'"][value="'+v+'"]');if(input)input.checked=true;});container.querySelectorAll('input[type="radio"]').forEach(input=>input.addEventListener('change',()=>{const j=input.name.split('_').pop();if(replayState?.type===type)replayState.answers[j]=+input.value;else{const draft=readDraft(type,index);draft[j]=+input.value;saveDraft(type,index,draft);}}));}
 }
 
@@ -4999,6 +5131,9 @@ let fillInteractionLocked=false;
 function paintFill(){
  document.querySelectorAll('.fillSlot').forEach(slot=>{
   const i=+slot.dataset.slot,w=fillPlacement[i]||'';
+  const input=slot.nextElementSibling;
+  input.hidden=!w;input.value=typed341[i]||'';input.disabled=fillInteractionLocked||emLookupMode;
+  input.oninput=()=>{typed341[i]=input.value;saveFillDraft();CQuiz.refresh('fillExercise')};
   slot.textContent=w;slot.classList.toggle('empty',!w);slot.classList.toggle('filled',!!w);
   slot.classList.toggle('selectedTarget',!!selectedFillWord);
   slot.setAttribute('role','button');slot.setAttribute('tabindex','0');
@@ -5015,15 +5150,21 @@ function placeFillWord(word,slotIndex){
  if(fillInteractionLocked)return;
  const old=Object.keys(fillPlacement).find(k=>fillPlacement[k]===word);
  const displaced=fillPlacement[slotIndex];
- if(old!==undefined&&+old!==slotIndex)delete fillPlacement[old];
+ const moving=old===undefined?'':typed341[old]||'';
+ if(old!==undefined&&+old!==slotIndex){
+  delete fillPlacement[old];
+  typed341[old]=typed341[slotIndex]||'';
+ }
+ typed341[slotIndex]=moving;
  fillPlacement[slotIndex]=word;
  if(displaced&&displaced!==word&&old!==undefined)fillPlacement[+old]=displaced;
  selectedFillWord=null;paintFill();saveFillDraft();
+ document.querySelector('.fillSlot[data-slot="'+slotIndex+'"]')?.nextElementSibling.focus();
 }
 let emLookupMode=false;
-function emToggleLookup(){emLookupMode=!emLookupMode;selectedFillWord=null;const b=document.getElementById('emLookup');if(b){b.textContent=emLookupMode?'退出查词':'查词';b.setAttribute('aria-pressed',String(emLookupMode));}paintFill();}
+function emToggleLookup(){if(fillInteractionLocked)return;emLookupMode=!emLookupMode;selectedFillWord=null;const b=document.getElementById('emLookup');if(b){b.textContent=emLookupMode?'退出查词':'查词';b.setAttribute('aria-pressed',String(emLookupMode));}paintFill();}
 function handleFillTap(kind,element){
- if(emLookupMode){if(kind==='word')openDict(element.dataset.word);return;}
+ if(emLookupMode){if(kind==='word')openDict(element.dataset.word.split(' ')[0]);return;}
  if(fillInteractionLocked)return;
  if(kind==='word'){
   const word=element.dataset.word;
@@ -5034,12 +5175,15 @@ function handleFillTap(kind,element){
   const index=+element.dataset.slot;
   if(fillPlacement[index]){
    if(selectedFillWord)placeFillWord(selectedFillWord,index);
-   else{delete fillPlacement[index];selectedFillWord=null;}
+   else{delete typed341[index];delete fillPlacement[index];selectedFillWord=null;}
   }else if(selectedFillWord)placeFillWord(selectedFillWord,index);
  }
  paintFill();saveFillDraft();
 }
-function saveFillDraft(){if(replayState?.type==='f')replayState.answers={...fillPlacement};else saveDraft('f',day().progress.f||0,fillPlacement);}
+function saveFillDraft(){
+ const draft={...fillPlacement,forms341:{...typed341}};
+ if(replayState?.type==='f')replayState.answers=draft;else saveDraft('f',day().progress.f||0,draft);
+}
 function initFillDrag(){
  selectedFillWord=null;fillInteractionLocked=false;
  const bank=document.getElementById('fillBank');if(bank){const ctx=document.createElement('canvas').getContext('2d');ctx.font='600 14px system-ui';const width=Math.ceil(Math.max(76,...Array.from(bank.querySelectorAll('.dragWord'),b=>ctx.measureText(b.dataset.word).width+18)));document.getElementById('fillExercise').style.setProperty('--em-fill-width',width+'px');}paintFill();
@@ -5140,14 +5284,29 @@ function renderGrammar(){
  }
  document.getElementById('tomorrowTopicCard').style.display='none';
  const g=grammarActiveData();
- const article=g.parts.map((p,i)=>markDictWords(p)+(i<g.blanks.length?'<span class="emGrammarGroup"><button type="button" class="grammarBlank" data-g="'+i+'" onclick="openGrammarModal('+i+')">('+(i+1)+')</button>'+(g.blanks[i][0]?' <small>('+markDictWords(g.blanks[i][0])+')</small>':'')+'</span>':'')).join('');
- box.innerHTML='<div class="clozeUnifiedHead"><b>今日语法填空 · '+(index+1)+'/2 篇</b><span class="muted">每日两篇</span></div><div class="clozeUnifiedBar"><i style="width:'+(index*50)+'%"></i></div><div class="muted">'+(index===0?'第1篇 · 每日基础语法':('第2篇 · '+escapeHtml(g.topic)))+' · '+g.blanks.length+' 空 · 点击空格填写</div>'+(!replayState&&carriesV26Draft(index)?'<div class="muted">已保留你在旧版尚未提交的本篇草稿。 <button class="secondary" type="button" onclick="switchToNewGrammar()">改做新版</button></div>':'')+(g.title?'<h3>'+escapeHtml(g.title)+'</h3>':'')+'<article class="grammarPassage">'+article+'</article><div id="grammarResult"></div><div class="actions"><button class="primary" id="grammarSubmit" onclick="submitGrammar()">提交第 '+(index+1)+' 篇</button></div>';
+ const article=g.parts.map((p,i)=>markDictWords(p)+(i<g.blanks.length?'<span class="emGrammarGroup"><input class="grammarBlank" data-g="'+i+'" placeholder="('+(i+1)+')" aria-label="第'+(i+1)+'空" maxlength="80" autocomplete="off" autocapitalize="off" spellcheck="false">'+(g.blanks[i][0]?' <small>('+markDictWords(g.blanks[i][0])+')</small>':'')+'</span>':'')).join('');
+ box.innerHTML='<div class="clozeUnifiedHead"><b>今日语法填空 · '+(index+1)+'/2 篇</b><span class="muted">每日两篇</span></div><div class="clozeUnifiedBar"><i style="width:'+(index*50)+'%"></i></div><div class="muted">'+(index===0?'第1篇 · 每日基础语法':('第2篇 · '+escapeHtml(g.topic)))+' · '+g.blanks.length+' 空 · 根据括号提示直接输入正确形式</div>'+(!replayState&&carriesV26Draft(index)?'<div class="muted">已保留你在旧版尚未提交的本篇草稿。 <button class="secondary" type="button" onclick="switchToNewGrammar()">改做新版</button></div>':'')+(g.title?'<h3>'+escapeHtml(g.title)+'</h3>':'')+'<article class="grammarPassage">'+article+'</article><div id="grammarResult"></div><div class="actions"><button class="primary" id="grammarSubmit" onclick="submitGrammar()">提交第 '+(index+1)+' 篇</button></div>';
  restoreGrammarChoices();
 }
 function emGrammarText(b,v){return typeof v==='number'?(b[1][v]||''):String(v??'');}
 function emGrammarNorm(v){return String(v??'').trim().replace(/\s+/g,' ').toLowerCase().replace(/’/g,"'");}
 function emGrammarOK(b,v){return emGrammarNorm(emGrammarText(b,v))===emGrammarNorm(b[1][b[2]]);}
-function restoreGrammarChoices(){const g=grammarActiveData();const ctx=document.createElement('canvas').getContext('2d');ctx.font='600 14px system-ui';document.querySelectorAll('.grammarBlank').forEach(btn=>{const i=+btn.dataset.g,b=g.blanks[i];btn.style.width=Math.ceil(Math.max(66,ctx.measureText(b[1][b[2]]).width+20,ctx.measureText(b[0]||'').width+20))+'px';const v=emGrammarText(b,grammarAnswers[i]);btn.textContent=v||'('+ (i+1)+')';btn.title=v;btn.classList.toggle('answered',!!v);});}
+function restoreGrammarChoices(){
+ const g=grammarActiveData();
+ document.querySelectorAll('#clozeExercise .grammarBlank').forEach((field,i)=>{
+  field.value=emGrammarText(g.blanks[i],grammarAnswers[i]);
+  field.classList.toggle('answered',!!field.value);
+  field.oninput=()=>{
+   if(grammarLocked)return;
+   const v=field.value.trim();
+   if(v)grammarAnswers[i]=v;else delete grammarAnswers[i];
+   field.classList.toggle('answered',!!v);
+   if(replayState?.type==='c')replayState.answers={...grammarAnswers};else saveDraft('c',day().progress.c||0,grammarAnswers);
+   CQuiz.refresh('clozeExercise');
+  };
+  field.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();(document.querySelector('.grammarBlank[data-g="'+(i+1)+'"]')||document.getElementById('grammarSubmit')).focus()}};
+ });
+}
 function openGrammarModal(i){
  if(grammarLocked)return;grammarCurrent=i;
  const b=grammarActiveData().blanks[i];
@@ -5169,7 +5328,7 @@ function submitGrammar(){
  const g=grammarActiveData(),d=day(),index=replayState?.type==='c'?replayState.index:(d.progress.c||0);
  if(Object.keys(grammarAnswers).length!==g.blanks.length){showToast('请先完成全部 '+g.blanks.length+' 个空格');return;}
  if(replayState?.type==='c'){
-  let score=0;const rows=g.blanks.map((b,i)=>{const j=grammarAnswers[i];if(emGrammarOK(b,j))score++;return '<div class="reviewItem">第'+(i+1)+'空：'+escapeHtml(emGrammarText(b,j))+' → '+escapeHtml(b[1][b[2]])+' · '+escapeHtml(b[3])+'</div>';});
+  let score=0;const rows=g.blanks.map((b,i)=>{const j=grammarAnswers[i];if(emGrammarOK(b,j))score++;return grade341({ok:emGrammarOK(b,j),selected:emGrammarText(b,j),answer:b[1][b[2]],why:b[3]},i)});
   const box=document.getElementById('clozeExercise');box.innerHTML='<h3>第二遍练习 · '+score+'/'+g.blanks.length+'</h3><p class="muted">不改变首次任务完成记录</p>'+rows.join('');
   box.appendChild(translationAfterSubmit('g',g));const b=document.createElement('button');b.className='secondary';b.textContent='返回首次记录';b.onclick=()=>enterReview('c',index);box.appendChild(b);return;
  }
@@ -5179,9 +5338,10 @@ function submitGrammar(){
   const ctx=((g.parts[i]||'').slice(-60)+' ____ '+(g.parts[i+1]||'').slice(0,60)).replace(/\s+/g,' ').trim();
   if(ok)score++;else addWrong('语法填空','第'+(index+1)+'篇 · 第'+(i+1)+'空：'+(b[0]||'选词'),correct,b[3],{id:v31Id('g',g)+'-Q'+(i+1),selected:chosen,options:b[1],source:'语法填空',article:g.title||'',context:ctx,category:grammarCategory(b)});
   const btn=document.querySelector('.grammarBlank[data-g="'+i+'"]');btn.classList.add(ok?'correct':'incorrect');
-  lines.push('<div style="margin:8px 0">'+(i+1)+'. '+(ok?'✓':'✗')+' '+escapeHtml(chosen)+' → <b>'+escapeHtml(correct)+'</b> · '+escapeHtml(b[3])+'</div>');
+  btn.readOnly=true;
+  lines.push(grade341({ok,selected:chosen,answer:correct,why:b[3]},i));
  });
- document.getElementById('grammarResult').innerHTML='<div class="feedback show '+(score===g.blanks.length?'good':'bad')+'">第 '+(index+1)+' 篇：答对 '+score+' / '+g.blanks.length+' 空。'+lines.join('')+'</div>';
+ document.getElementById('grammarResult').innerHTML='<h3>第 '+(index+1)+' 篇 · 答对 '+score+' / '+g.blanks.length+' 空</h3>'+lines.join('');
  document.getElementById('grammarResult').after(translationAfterSubmit('g',g));
  document.getElementById('grammarSubmit').outerHTML='<button class="primary" onclick="renderGrammar()">'+(index===0?'进入第二篇 →':'查看完成状态并选择明日主题')+'</button>';
  g.blanks.forEach((b,i)=>v31RecordUsage(v31Id('g',g)+'-Q'+(i+1),emGrammarOK(b,grammarAnswers[i])));saveReview('c',index,g.blanks.map((b,i)=>({ok:emGrammarOK(b,grammarAnswers[i]),selected:emGrammarText(b,grammarAnswers[i]),answer:b[1][b[2]],why:b[3]})),score,g);clearDraft('c',index);
@@ -5269,18 +5429,19 @@ function restartSpelling(){state.spellingDrafts[today()][spellingKey()]={index:0
 function submitExercise(type){
  if(calendarToday()!==activeLocalDay&&!pinnedStudyDay){checkDailyReset();if(!pinnedStudyDay){showToast('已进入新的一天');return;}}
  const d=day(),index=replayState?.type===type?replayState.index:(d.progress[type]||0);if(!replayState&&(d.completed[type]||index>=exerciseTotal(type)))return;
- const data=exerciseData(type,index);let score=0,items=[];
+ const data=replayState?.type==='f'&&type==='f'&&replayState.article||exerciseData(type,index);let score=0,items=[];
  const root=document.getElementById(type==='r'?'readingExercise':'fillExercise');
  const submit=root.querySelector('button[onclick^="submitExercise"]');
  if(!submit||submit.disabled||type==='f'&&fillInteractionLocked)return;
  const used=new Set();
  const missing=type==='r'?data.qs.filter((q,i)=>!root.querySelector('input[name="r_'+index+'_'+i+'"]:checked')).length:
- data.answers.filter((_,i)=>{const w=fillPlacement[i];if(!w||!data.bank.includes(w)||used.has(w))return true;used.add(w);return false}).length;
+ data.answers.filter((_,i)=>{const w=fillPlacement[i];if(!w||!typed341[i]?.trim()||!data.bank.map(w=>chip341(data,w)).includes(w)||used.has(w))return true;used.add(w);return false}).length;
  if(missing){showToast('请先完成剩余 '+missing+(type==='r'?' 题':' 个空格'));return}
  submit.disabled=true;
- if(type==='f')fillInteractionLocked=true;
+ if(type==='f'){fillInteractionLocked=true;document.getElementById('emLookup').disabled=true;}
  if(type==='f'){
-  data.answers.forEach((answer,i)=>{const selected=fillPlacement[i]||'',ok=selected===answer;if(ok)score++;items.push({ok,question:`文章第 ${i+1} 空`,answer,why:data.why[i],selected:selected||'未作答'});});
+  data.answers.forEach((answer,i)=>{const selected=typed341[i].trim(),ok=fillPlacement[i]===chip341(data,answer)&&emGrammarNorm(selected)===emGrammarNorm(answer);
+  document.querySelector('.fillSlot[data-slot="'+i+'"]').nextElementSibling.disabled=true;if(ok)score++;items.push({ok,question:`文章第 ${i+1} 空`,answer,why:data.why[i],selected:fillPlacement[i]===chip341(data,answer)?selected:fillPlacement[i]+' → '+selected});});
  }else{
   data.qs.forEach((q,i)=>{const sel=document.querySelector(`input[name="${type}_${index}_${i}"]:checked`),ok=!!sel&&+sel.value===q[2];if(ok)score++;items.push({ok,question:q[0],answer:q[1][q[2]],why:q[3],selected:sel?q[1][+sel.value]:'未作答'});});
  }
@@ -5301,7 +5462,7 @@ function submitExercise(type){
  });
  if(type==='f'){
   const result=document.getElementById('fillResult');
-  if(result){result.className='fillResult feedback show '+(score===items.length?'good':'bad');result.innerHTML=`本篇答对 <b>${score}/${items.length}</b>。`+items.filter(x=>!x.ok).map(x=>`<div style="margin-top:6px">${x.question}：${x.selected} → <b>${x.answer}</b>。${x.why}</div>`).join('');}
+  if(result){result.className='fillResult';result.innerHTML='本篇答对 '+score+'/'+items.length+items.map(grade341).join('');}
  }
  recordAttempt(type==='r'?'阅读理解':'选词填空',items.map((it,i)=>({ok:it.ok,category:type==='r'?readingCategory(data.qs[i]):fillCategory(data,i),questionId:(data.id||type)+'#'+i,detail:it.why})));
  d.progress[type]=index+1;
@@ -5526,7 +5687,7 @@ function validateAndRestoreJsonText(rawText){
   next.schemaVersion=31;if(!emWriteStudy(next)){emImportError('存储写入失败，未导入。请先备份原数据。');return false;}location.reload();return true;
  }catch(err){emImportError(err instanceof SyntaxError?'JSON 格式错误，请检查备份文本。':'备份结构无效，请使用完整的学习数据备份。');return false;}
 }
-function resetAll(){if(confirm('确定清空本机所有学习记录吗？')){localStorage.removeItem('englishMasterDemo');location.reload()}}
+function resetAll(){if(window.emUser){alert('账号模式下已保护云端记录，请先退出再管理游客存档。');return}if(confirm('确定清空本机所有学习记录吗？')){localStorage.removeItem(window.emKey);location.reload()}}
 function showToast(s){if(document.getElementById('emWriteWarning')&&/已保存|已完成|已加入|本篇已提交|已记录|已更新/.test(s))return;const t=document.getElementById('toast');t.setAttribute('role','status');t.style.zIndex='2147483646';t.style.pointerEvents='none';t.style.maxWidth='92vw';t.style.width='max-content';t.textContent=s;t.style.display='block';clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>t.style.display='none',2200)}
 // V3.1: stable assignments, real checks, and review records. Legacy data remains under its original key.
 const V31_GRAMMAR_CHECKS=[["My brother usually ___ breakfast at seven.", ["have", "has", "had", "having"], 1, "usually 表习惯，第三人称单数用 has。"], ["Lily ___ her keys yesterday.", ["loses", "lose", "lost", "losing"], 2, "yesterday 提示一般过去时，lose 的过去式是 lost。"], ["Our class ___ a tree-planting activity next week.", ["held", "holds", "holding", "will hold"], 3, "next week 表将来，will 后接动词原形。"], ["Listen! Someone ___ in the next room.", ["sings", "is singing", "sang", "are singing"], 1, "Listen 提示正在发生；someone 为单数，用 is singing。"], ["My aunt ___ in this city since 2019.", ["lives", "lived", "has lived", "will live"], 2, "since 2019 表示从过去持续至今，单数主语用 has lived。"], ["These photos ___ by my father yesterday.", ["take", "took", "are taken", "were taken"], 3, "photos 是动作承受者，yesterday 表过去，复数用 were taken。"], ["Students must ___ quiet during the exam.", ["keep", "keeps", "kept", "to keep"], 0, "must 后接动词原形。"], ["The blue bag is ___ than the red one.", ["expensive", "more expensive", "most expensive", "the most expensive"], 1, "than 提示比较级，多音节形容词用 more。"], ["Of the four roads, this one is the ___.", ["long", "longer", "longest", "length"], 2, "四条道路中比较，用最高级 longest。"], ["Jack saved his pocket money ___ a present for his mother.", ["buy", "buying", "bought", "to buy"], 3, "不定式 to buy 表示目的。"], ["My cousin finished ___ the model plane last night.", ["make", "making", "to make", "made"], 1, "finish 后接动名词。"], ["Either the boys or their teacher ___ responsible for the equipment.", ["is", "are", "am", "be"], 0, "either...or... 遵循就近原则，teacher 为单数。"], ["Do you know ___? — Yes, at eight tomorrow morning.", ["when does the train leave", "when the train will leave", "when will the train leave", "when did the train leave"], 1, "宾语从句用陈述语序，tomorrow 提示将来。"], ["The scientist ___ gave the talk is from Xinjiang.", ["which", "where", "who", "when"], 2, "先行词指人且关系词作主语，用 who。"], ["If you ___ hard, you will make progress.", ["will study", "studied", "studying", "study"], 3, "if 条件从句用一般现在时表示将来。"], ["We will start dinner when Dad ___ home.", ["gets", "will get", "got", "getting"], 0, "when 引导时间状语从句，主将从现。"], ["The match was put off ___ the heavy snow.", ["because", "because of", "so", "although"], 1, "the heavy snow 是名词短语，用 because of。"], ["___ the task was difficult, Jack did not give up.", ["Unless", "So", "Although", "Because"], 2, "前后为让步关系，用 Although。"], ["There ___ two chairs and a table in the room.", ["is", "has", "have", "are"], 3, "there be 遵循就近原则，two chairs 为复数。"], ["___ carefully the little girl draws!", ["How", "What", "Which", "So"], 0, "carefully 是副词，用 How 引导感叹句。"], ["Your sister can swim, ___ she?", ["does", "can’t", "can", "doesn’t"], 1, "前肯后否，情态动词 can 对应 can’t。"], ["___ quiet in the hospital, please.", ["Being", "To be", "Be", "Is"], 2, "肯定祈使句以动词原形开头。"], ["My mother bought ___ umbrella this morning.", ["a", "the", "/", "an"], 3, "umbrella 以元音音素开头，首次提及用 an。"], ["Could you give me some ___ about the trip?", ["information", "informations", "an information", "informing"], 0, "information 为不可数名词。"], ["The children made the lanterns by ___.", ["them", "themselves", "their", "they"], 1, "by oneself 表独自，复数主语对应 themselves。"], ["The school sports meeting will be held ___ Friday morning.", ["at", "in", "on", "for"], 2, "具体某天的上午用 on。"], ["My grandparents are used to ___ after dinner.", ["walk", "walks", "walked", "walking"], 3, "be used to doing 表习惯于做某事。"], ["The water is warm ___ for us to swim in.", ["enough", "too", "such", "very"], 0, "形容词后接 enough，再接不定式。"], ["The music was ___ beautiful that everyone stopped to listen.", ["such", "so", "too", "enough"], 1, "so + 形容词 + that 引导结果状语从句。"], ["Could you lend your dictionary ___ me?", ["for", "with", "to", "at"], 2, "lend something to somebody 表把某物借给某人。"]];
@@ -5616,6 +5777,50 @@ function c3ReadState(date,entries){
  // Past completed quizzes remain completed, without adding any new answer records.
  return {d,ids,read,complete:!!(d.tasks.k||d.grammarDailyDone)||(ids.length===5&&ids.every(id=>read.includes(id)))};
 }
+function reviewChecks341(root,date,entries){
+ const button=document.createElement('button'),panel=document.createElement('section');
+ button.type='button';button.className='secondary';button.textContent='查看错题';
+ panel.className='errors341';panel.hidden=true;
+ button.onclick=()=>{
+  panel.hidden=!panel.hidden;
+  button.textContent=panel.hidden?'查看错题':'收起本次错题';
+  if(panel.hidden)return;
+  const answers=state.days[date]?.checks341||{};
+  let n=0,html='';
+  entries.forEach(({id,check},i)=>{
+   const j=answers[id];
+   if(!check||!Number.isInteger(j)||check[1][j]==null)return;
+   n++;
+   if(j!==check[2])html+='<p>'+escapeHtml(check[0])+'</p>'+grade341({selected:check[1][j],answer:check[1][check[2]],why:check[3]},i);
+  });
+  panel.innerHTML='<h3>本次语法自测 · 已答 '+n+'/'+entries.length+'</h3>'+(html|| (n?'本次已答题目全部正确，无错题。':'本次未作答，无错题记录。'));
+ };
+ root.append(button,panel);
+}
+function check341(list,date,entries,i,st){
+ const {check:q,id}=entries[i];
+ if(st.complete){reviewChecks341(list,date,entries);return}
+ if(!q||!q[1]?.[q[2]])return;
+ const box=document.createElement('section'),j=st.d.checks341?.[id];
+ box.className='reviewItem';
+ box.innerHTML='<b>随堂自测 · 选做</b><p>'+escapeHtml(q[0])+'</p>';
+ if(Number.isInteger(j))box.innerHTML+=grade341({ok:j===q[2],selected:q[1][j],answer:q[1][q[2]],why:q[3]},i);
+ else q[1].forEach((choice,k)=>{
+  const btn=document.createElement('button');
+  btn.type='button';btn.className='secondary';btn.textContent=choice;
+  btn.onclick=()=>{
+   if(date!==today()||activeLocalDay!==calendarToday()){checkDailyReset();renderDailyGrammar();return}
+   if(st.d.checks341?.[id]!=null||!list.contains(btn))return;
+   const old=st.d.checks341;
+   st.d.checks341={...old,[id]:k};
+   if(!persist()){st.d.checks341=old;return}
+   c3GrammarPosition.set(date,i);renderDailyGrammar();
+  };
+  box.append(btn);
+ });
+ list.querySelector('.c3GrammarActions').before(box);
+}
+
 function renderDailyGrammar(){
  const list=document.getElementById('dailyGrammarList');if(!list)return;
  const date=today(),entries=dailyGrammarEntries(),st=c3ReadState(date,entries);const count=entries.length;
@@ -5624,6 +5829,7 @@ function renderDailyGrammar(){
  let i=Math.max(0,Math.min(count-1,c3GrammarPosition.get(date)??Math.max(0,entries.findIndex(e=>!st.read.includes(e.id)))));const g=entries[i].data;
  const readCount=st.complete?count:st.read.length;
  list.innerHTML=`<div class="c3GrammarStatus">${readCount} / ${count} 已阅读 · ${st.complete?'今日已完成':'每日轻量知识积累'}</div><div class="progress"><i style="width:${readCount/count*100}%"></i></div><div class="c3GrammarSteps">${entries.map((e,j)=>`<button type="button" data-goto="${j}" aria-current="${j===i}" class="${st.complete||st.read.includes(e.id)?'read':''}">${j+1}${st.complete||st.read.includes(e.id)?' ✓':''}</button>`).join('')}</div><section class="dailyGrammarCard"><div class="dailyGrammarTop"><span class="dailyGrammarNo">${i+1}</span><h3>${escapeHtml(g[0])}</h3></div><div class="grammarRule">${escapeHtml(g[1])}</div><div class="grammarExample"><b>${escapeHtml(g[2])}</b><br>${escapeHtml(g[3])}</div><div class="grammarTip">易错提醒：${escapeHtml(g[4])}</div></section><div class="c3GrammarActions"><button class="secondary" type="button" data-prev ${i===0?'disabled':''}>上一条</button><button class="primary" type="button" data-read>${st.complete?(i===count-1?'今日已完成 · 返回主页':'下一条'):(i===count-1?'完成阅读':'已阅读 · 下一条')}</button></div>${st.complete?'<div class="c3GrammarDone">✓ 今日语法知识学习已完成</div>':''}`;
+ check341(list,date,entries,i,st);
  list.querySelectorAll('[data-goto]').forEach(b=>b.onclick=()=>{c3GrammarPosition.set(date,+b.dataset.goto);renderDailyGrammar()});
  list.querySelector('[data-prev]').onclick=()=>{c3GrammarPosition.set(date,Math.max(0,i-1));renderDailyGrammar()};
  list.querySelector('[data-read]').onclick=()=>markDailyGrammar(date,entries[i].id,i);
@@ -5737,8 +5943,8 @@ const C3Reading=(()=>{
  window.addEventListener('scroll',schedule,{passive:true});window.addEventListener('resize',schedule,{passive:true});window.visualViewport?.addEventListener('resize',schedule,{passive:true});window.visualViewport?.addEventListener('scroll',schedule,{passive:true});return {mount,finish,schedule};
 })();
 
-const cRenderExercise=renderExercise;renderExercise=function(type){cRenderExercise(type);const root=document.getElementById(type==='r'?'readingExercise':type==='f'?'fillExercise':'clozeExercise');if(type==='r'){CQuiz.mount(root,'r','.question',n=>n.querySelector('input:checked'));C3Reading.mount(root);}if(type==='f')CQuiz.mount(root,'f','.fillSlot',n=>fillPlacement[+n.dataset.slot],n=>{n.scrollIntoView({block:'nearest'});n.focus({preventScroll:true})});};
-const cRenderGrammar=renderGrammar;renderGrammar=function(){cRenderGrammar();CQuiz.mount(document.getElementById('clozeExercise'),'c','.grammarBlank',n=>Object.prototype.hasOwnProperty.call(grammarAnswers,n.dataset.g),n=>{n.scrollIntoView({block:'nearest'});openGrammarModal(+n.dataset.g)});};
+const cRenderExercise=renderExercise;renderExercise=function(type){cRenderExercise(type);const root=document.getElementById(type==='r'?'readingExercise':type==='f'?'fillExercise':'clozeExercise');if(type==='r'){CQuiz.mount(root,'r','.question',n=>n.querySelector('input:checked'));C3Reading.mount(root);}if(type==='f')CQuiz.mount(root,'f','.fillSlot',n=>fillPlacement[+n.dataset.slot]&&typed341[+n.dataset.slot]?.trim(),n=>{n.scrollIntoView({block:'nearest'});n.focus({preventScroll:true})});};
+const cRenderGrammar=renderGrammar;renderGrammar=function(){cRenderGrammar();CQuiz.mount(document.getElementById('clozeExercise'),'c','.grammarBlank',n=>Object.prototype.hasOwnProperty.call(grammarAnswers,n.dataset.g),n=>{n.scrollIntoView({block:'nearest'});n.focus({preventScroll:true})});};
 const cChooseGrammar=chooseGrammar;chooseGrammar=function(j){cChooseGrammar(j);CQuiz.refresh('clozeExercise')};
 const cPaintFill=paintFill;paintFill=function(){cPaintFill();CQuiz.refresh('fillExercise')};
 const cSubmitExercise=submitExercise;submitExercise=function(type){const date=today(),index=replayState?.type===type?replayState.index:day().progress[type]||0,isReplay=replayState?.type===type;const id=type==='r'?'readingExercise':'fillExercise';cSubmitExercise(type);const root=document.getElementById(id);if(!root||today()!==date)return;if(isReplay){if(root.querySelector('.reviewItem'))CQuiz.finish(id);return}if((day().progress[type]||0)>index){if(type==='r')C3Reading.finish(root);CQuiz.finish(id);const saved=reviewList(type).find(x=>x.index===index);if(saved&&Array.isArray(saved.items))CQuiz.summary(root,saved.items.filter(x=>x.ok).length,saved.items.length);root.querySelectorAll('.question input').forEach(x=>x.disabled=true)}};
@@ -5866,8 +6072,8 @@ if(document.querySelector('#vocab.active'))D3.drawDaily();if(document.querySelec
 const D31=(()=>{const inflight=new Map(),failed=new Map(),translations=new Map();let pending=[],showing=false,seenDay='',baseline={};const labels={v:'今日词汇学习完成',r:'今日阅读理解完成',c:'今日语法填空完成',f:'今日选词填空完成',k:'今日语法知识完成'};const current=()=>({...day().tasks});
 async function repair(raw,force=false){const w=String(raw).toLowerCase().trim();if(!state.wordbook?.[w]||d31Meaning(w)||navigator.onLine===false||inflight.has(w)||inflight.size>=3||(!force&&Date.now()-(failed.get(w)||0)<60000))return;const entry=state.wordbook[w],old=state.customDictionary?.[w];if(old?.source==='手动收录')return;const job=(async()=>{try{let tr=await publicTranslate(w,{skipCache:force});if(!validD31Meaning(tr))throw Error('invalid meaning');if(state.wordbook?.[w]!==entry||d31Meaning(w)||state.customDictionary?.[w]?.source==='手动收录')return;state.customDictionary[w]={...(state.customDictionary[w]||{}),word:w,translation:tr,meaning:tr,source:'自动释义补全'};if(!validD31Meaning(entry.meaning))entry.meaning=tr;v31Store();failed.delete(w);if(document.querySelector('#wordbook.active')&&!document.activeElement?.matches('textarea,input'))renderWordbook()}catch(e){failed.set(w,Date.now());if(force)showToast('暂未获取可靠释义，请稍后重试')}})();inflight.set(w,job);try{await job}finally{inflight.delete(w)}}
 async function translate(text,el){if(!el||!text)return;const apply=x=>{if(el.isConnected)el.textContent=x};try{if(!translations.has(text))translations.set(text,publicTranslate(text).catch(e=>{translations.delete(text);throw e}));const tr=await translations.get(text);if(!validD31Meaning(tr))throw Error('invalid');apply(tr)}catch(e){translations.delete(text);apply('译文暂不可用 · 点击重试');if(el.isConnected)el.onclick=()=>translate(text,el)}}
-function celebrate(title,count,theme,cb,button='返回主页',key=''){const date=today();state.d31Celebrated ||= {};const keys=state.d31Celebrated[date] ||= [];if(key&&keys.includes(key)){cb?.();return}if(key){keys.push(key);if(!v31Store()){keys.pop();return}}pending.push({title,count,theme,cb,button});flush()}
-function flush(){if(showing||!pending.length)return;const o=pending.shift(),d=document.getElementById('d31Celebrate');showing=true;d.className='d31Celebration '+o.theme;d.innerHTML='<small>DAILY ACHIEVEMENT</small><div class="ring">✓</div><h2>'+escapeHtml(o.title)+'</h2><h3>'+escapeHtml(o.count)+'</h3><button class="primary">'+escapeHtml(o.button)+'</button><label style="display:block;margin-top:12px;font-size:12px"><input aria-label="答题反馈音效" type="checkbox" '+(state.d31FeedbackSound?'checked':'')+'> 完成音效与振动</label>';d.showModal();const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;if(!reduce){for(let j=0;j<24;j++){const p=document.createElement('i'),a=j*2.4;p.style.setProperty('--x',Math.cos(a)*(75+j%4*18)+'px');p.style.setProperty('--y',Math.sin(a)*(75+j%4*18)+'px');d.append(p);setTimeout(()=>p.remove(),1300)}}d.querySelector('input').onchange=e=>{state.d31FeedbackSound=e.target.checked;v31Store()};if(state.d31FeedbackSound){try{navigator.vibrate?.(35);const a=new AudioContext(),o=a.createOscillator(),g=a.createGain();o.connect(g);g.connect(a.destination);o.frequency.setValueAtTime(660,a.currentTime);o.frequency.setValueAtTime(880,a.currentTime+.12);g.gain.setValueAtTime(.045,a.currentTime);g.gain.exponentialRampToValueAtTime(.001,a.currentTime+.32);o.start();o.stop(a.currentTime+.35);o.onended=()=>a.close()}catch(_){}}const close=()=>{if(!showing)return;d.close();showing=false;o.cb?.();flush()};d.querySelector('button').onclick=close;d.oncancel=e=>{e.preventDefault();close()}}
+function celebrate(title,count,theme,cb,button='返回主页',key=''){const date=today();state.d31Celebrated ||= {};const keys=state.d31Celebrated[date] ||= [];if(key&&keys.includes(key)){cb?.();return}if(key){keys.push(key);if(!v31Store()){keys.pop();return}}pending.push({title,count,theme,cb,button,date,entries:key==='k'?dailyGrammarEntries():null});flush()}
+function flush(){if(showing||!pending.length)return;const o=pending.shift(),d=document.getElementById('d31Celebrate');showing=true;d.className='d31Celebration '+o.theme;d.innerHTML='<small>DAILY ACHIEVEMENT</small><div class="ring">✓</div><h2>'+escapeHtml(o.title)+'</h2><h3>'+escapeHtml(o.count)+'</h3><button class="primary">'+escapeHtml(o.button)+'</button><label style="display:block;margin-top:12px;font-size:12px"><input aria-label="答题反馈音效" type="checkbox" '+(state.d31FeedbackSound?'checked':'')+'> 完成音效与振动</label>';if(o.entries)reviewChecks341(d,o.date,o.entries);d.showModal();const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;if(!reduce){for(let j=0;j<24;j++){const p=document.createElement('i'),a=j*2.4;p.style.setProperty('--x',Math.cos(a)*(75+j%4*18)+'px');p.style.setProperty('--y',Math.sin(a)*(75+j%4*18)+'px');d.append(p);setTimeout(()=>p.remove(),1300)}}d.querySelector('input').onchange=e=>{state.d31FeedbackSound=e.target.checked;v31Store()};if(state.d31FeedbackSound){try{navigator.vibrate?.(35);const a=new AudioContext(),o=a.createOscillator(),g=a.createGain();o.connect(g);g.connect(a.destination);o.frequency.setValueAtTime(660,a.currentTime);o.frequency.setValueAtTime(880,a.currentTime+.12);g.gain.setValueAtTime(.045,a.currentTime);g.gain.exponentialRampToValueAtTime(.001,a.currentTime+.32);o.start();o.stop(a.currentTime+.35);o.onended=()=>a.close()}catch(_){}}const close=()=>{if(!showing)return;d.close();showing=false;o.cb?.();flush()};d.querySelector('button').onclick=close;d.oncancel=e=>{e.preventDefault();close()}}
 function observe(){const date=today(),now=current();if(date!==seenDay){seenDay=date;baseline=now;return}const changed=Object.keys(labels).filter(k=>now[k]&&!baseline[k]);baseline=now;for(const k of changed){const count=k==='v'?'20 单词 · 10 搭配':k==='k'?'5 / 5 知识点':'学习任务已完成';celebrate(labels[k],count,k==='v'?'blue':'',()=>openPage('home'),'返回主页',k)}if(changed.length&&Object.keys(labels).every(k=>now[k]))celebrate('今日目标全部达成','5 / 5 · 打卡成功','gold',()=>openPage('home'),'返回主页','all')}
 return {repair,translate,celebrate,flush,observe};})();window.D31=D31;D31.observe();const d31Persist=persist;persist=function(){const ok=d31Persist();if(ok)D31.observe();return ok};
 </script><script id="aurora-intro-js">
@@ -6488,7 +6694,7 @@ launch();
       hasItem = true;
       var upCard = document.createElement('div');
       upCard.className = 'em-pwa-card';
-      upCard.innerHTML = '<div><b>发现新版本 V3.4.0-PWA</b><div style="opacity:.8;font-size:11px">更新前将先校验保存当前学习记录，建议在当前练习完成后应用。</div></div>';
+      upCard.innerHTML = '<div><b>发现新版本 V3.5.0</b><div style="opacity:.8;font-size:11px">更新前将先校验保存当前学习记录，建议在当前练习完成后应用。</div></div>';
       var upAct = document.createElement('div');
       upAct.className = 'em-pwa-actions';
       var applyBtn = document.createElement('button');
@@ -6557,7 +6763,7 @@ launch();
       banner.appendChild(instCard);
     }
 
-    if(location.protocol === 'https:' && !localStorage.getItem('englishMasterDemo') && !sessionStorage.getItem('emPwaMigrateDismissed')){
+    if(location.protocol === 'https:' && !localStorage.getItem(window.emKey) && !sessionStorage.getItem('emPwaMigrateDismissed')){
       hasItem = true;
       var migCard = document.createElement('div');
       migCard.className = 'em-pwa-card';
@@ -6636,5 +6842,121 @@ launch();
     }
   };
 })();
+</script>
+<dialog id="cloudBox" style="width:min(86vw,370px);border:0;border-radius:24px;padding:24px;color:#192846;background:#f8faff;box-shadow:0 18px 70px #15244740">
+<style>#cloudBox::backdrop{background:#0d183b77;backdrop-filter:blur(5px)}#cloudBox input,#cloudBox button{box-sizing:border-box;width:100%;border:1px solid #dae3fa;padding:12px;margin:4px 0;border-radius:14px;background:white;color:#254174;font-size:15px}#cloudBox .primary{background:#304ead;color:white}#cloudBox p{font-size:14px;overflow-wrap:anywhere;line-height:1.6}</style>
+<b id="cloudTitle">学习存档</b><p id="cloudMsg" role="status"></p>
+<section id="guestPane"><input id="user35" placeholder="用户名（3–20 位）" autocomplete="username"><input id="pass35" placeholder="密码（8–64 位）" type="password" autocomplete="current-password"><button class="primary" id="login35">登录</button><button id="register35">注册账号</button><details><summary>忘记密码</summary><p>上方填写用户名和新密码</p><input id="code35" placeholder="专属恢复码"><button id="reset35">重置密码</button></details></section>
+<section id="memberPane"><button id="sync35" class="primary">立即同步</button><details><summary>个人资料</summary><input id="nick35" maxlength="20" placeholder="昵称"><select id="avatar35" style="font-size:20px"><option>🌙</option><option>⭐</option><option>🐈</option><option>🌿</option></select><button id="profile35">保存资料</button></details><button id="guest35">合并本机游客记录</button><button id="history35">查看近 7 天备份</button><div id="days35"></div><button id="logout35">退出登录</button></section>
+<button id="probe35">检测云端连接</button><button id="close35">关闭</button></dialog>
+<script>
+(()=>{
+const $=id=>document.getElementById(id),box=$('cloudBox'),who=window.emUser,store=localStorage,k=window.emKey,meta=k+':sync',json=x=>JSON.stringify(x,(_,v)=>v&&typeof v==='object'&&!Array.isArray(v)?Object.fromEntries(Object.keys(v).sort().map(key=>[key,v[key]])):v)
+let busy=false,timer
+const msg=t=>{$('cloudMsg').textContent=t;$('cloud35').textContent=who?(t.startsWith('已同步')?'云端 ✓':'云端 ·'):'登录'}
+$('guestPane').hidden=!!who;$('memberPane').hidden=!who;$('cloudTitle').textContent=who?'学习存档 · '+who:'云端存档'
+$('cloud35').onclick=()=>box.showModal()
+$('close35').onclick=()=>box.close()
+if(who&&store.englishMasterDemo&&!store[k+':seen']){$('cloudBox').showModal();store[k+':seen']='1';$('cloudTitle').insertAdjacentHTML('afterend','<p>本机有游客存档。请等同步完成，确认记录属于你后，点「合并本机游客记录」。原记录会保留。</p>')}
+msg(who?'正在检查云端':'游客记录只在当前浏览器保存。登录后可手动合并。')
+async function api(op,body={}){
+const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),20000)
+let r
+try{r=await fetch('https://jpyoyrujfusjeoygoodz.supabase.co/rest/v1/rpc/em350',{method:'POST',headers:{'Content-Type':'application/json',apikey:'sb_publishable_e0iSIkuycp8kaaso5rt1ww_q58DHgU_'},body:JSON.stringify({req:{op,id:who,session:store.emSession35,...body}}),signal:controller.signal})}
+catch(e){throw Error(controller.signal.aborted?'连接超时（20 秒）。请切换网络后重试。':navigator.onLine===false?'设备离线，联网后请重试。':location.protocol==='https:'?'浏览器未收到云端响应。请切换网络，再检测连接。':'本地页面未收到云端响应。请在 Edge 或 Chrome 打开下载的 HTML，再切换网络检测。')}
+finally{clearTimeout(timeout)}
+let x
+try{x=await r.json()}catch{throw Error('云端返回异常，HTTP '+r.status)}
+if(op==='probe'&&r.ok&&x.expired===true)return x
+if(!r.ok)throw Error(r.status===404?'请先初始化 Supabase 数据库':'云服务异常 '+r.status)
+if(x.expired&&store.emUser35===who){store.removeItem('emSession35');store.removeItem('emUser35');location.reload()}
+if(x.error)throw Error(x.error)
+if(x.session)store.emSession35=x.session
+if(op==='logout')store.removeItem('emSession35')
+return x}
+async function run(fn){if(busy)return;busy=true;try{await fn()}catch(e){msg(e instanceof TypeError||e.name==='TimeoutError'?'无法连接服务，未确认同步。请检查网络或服务地址。':e.message)}finally{busy=false}}
+$('probe35').onclick=()=>run(async()=>{
+msg('正在检测，不会提交账号或密码…')
+const x=await api('probe',{id:'check35',session:null})
+msg(x.expired?'连接正常，云端已响应。首次使用请注册账号。':'响应异常，请稍后重试。')})
+for(let op of ['login','register','reset'])$(op+'35').onclick=()=>run(async()=>{
+if(!/^[a-zA-Z0-9_一-龥]{3,20}$/.test($('user35').value.trim()))throw Error('请输入 3–20 位用户名，可用常用汉字、英文字母、数字和下划线。')
+const length=[...$('pass35').value].length
+if(length<8||length>64)throw Error('请输入 8–64 位密码。')
+if(op==='reset'&&!$('code35').value.trim())throw Error('请填写恢复码。')
+msg('正在连接云端…')
+let x=await api(op,{id:$('user35').value.trim(),password:$('pass35').value,code:$('code35').value.trim()})
+if(x.recovery)prompt('请妥善保存唯一恢复码，遗失后无法找回密码',x.recovery)
+const dest='em35:'+x.id
+if(!store[dest]){
+ const latest=await api('read',{id:x.id})
+ if(latest.rev>0&&latest.data){
+ store[dest]=json(latest.data)
+ try{store[dest+':sync']=json({rev:latest.rev,base:latest.data})}catch(e){store.removeItem(dest);throw e}
+ }
+}
+store.emUser35=x.id;location.reload()})
+if(!who){$('close35').textContent='继续游客体验';if(!store.englishMasterDemo&&!sessionStorage.guest35){box.showModal();sessionStorage.guest35='1'}return}
+window.addEventListener('study35',()=>{window.emTouched=true})
+const get=()=>JSON.parse(store[k]||'{}'),info=()=>JSON.parse(store[meta]||'{"rev":0,"base":{}}')
+const profile=get().profile35||{}
+$('nick35').value=profile.nick||who;$('avatar35').value=profile.avatar||'🌙'
+function title35(){ $('cloudTitle').textContent=$('avatar35').value+' '+$('nick35').value+' · '+who }
+title35()
+$('profile35').onclick=()=>{state.profile35={nick:$('nick35').value.trim()||who,avatar:$('avatar35').value};if(emWriteStudy(state))title35()}
+function merge(b,l,r){
+if(json(l)===json(r)||json(r)===json(b))return l
+if(json(l)===json(b))return r
+if([l,r].every(v=>v&&typeof v==='object'&&!Array.isArray(v))&&(!b||typeof b==='object'&&!Array.isArray(b))){
+let out=Object.create(null)
+for(let key of new Set([...Object.keys(l),...Object.keys(r)]))out[key]=merge(b?.[key],l[key],r[key])
+return out}
+throw Error('两端有冲突，请手动选择存档')}
+function replace(data,base){store[k+':before']=store[k]||'{}';const old=store[k];try{store[k]=json(data);store[meta]=json(base)}catch(e){if(old===undefined)store.removeItem(k);else store[k]=old;throw e}location.reload()}
+async function sync(manual=false){
+if(store.emUser35!==who||window.v31CorruptData||window.emStale35)throw Error('请检查账号或本机存档')
+const remote=await api('read'),m=info(),local=get();if(store.emUser35!==who||window.emStale35)throw Error('账号或存档已改变，请刷新')
+if(remote.rev<m.rev)throw Error('云端版本异常，已暂停上传')
+if(remote.rev>m.rev){
+let next
+try{next=!m.rev&&!window.emExisting&&!window.emTouched?remote.data:merge(m.base,local,remote.data)}
+catch(e){
+if(!manual)throw Error('存档冲突，请点立即同步选择版本')
+if(confirm('使用云端存档替换本机？取消可继续选择。'))next=remote.data
+else if(confirm('将本机存档上传并覆盖云端？'))next=local
+else throw e}
+if(json(next)!==json(local)){
+if(!manual&&window.emExisting&&json(local)!==json(m.base))throw Error('云端有更新，请点立即同步载入')
+if(!manual&&(window.emTouched||document.querySelector('input:focus,textarea:focus')))throw Error('本机有新记录，请点立即同步')
+return replace(next,{rev:remote.rev,base:remote.data})}
+store[meta]=json({rev:remote.rev,base:remote.data})}
+if(json(local)!==json(info().base)){
+let x=await api('save',{rev:remote.rev,data:local})
+store[meta]=json({rev:x.rev,base:local})}
+if(json(local)!==json(get()))return queue()
+window.emTouched=false;msg('已同步 · '+new Date().toLocaleTimeString())}
+function queue(){clearTimeout(timer);msg('本机已保存，等待同步');timer=setTimeout(()=>busy?queue():run(()=>sync()),1800)}
+window.addEventListener('study35',queue)
+window.addEventListener('online',queue)
+$('sync35').onclick=()=>run(()=>sync(true))
+$('guest35').onclick=()=>run(async()=>{
+const guest=JSON.parse(store.englishMasterDemo||'{}')
+if(!Object.keys(guest).length)throw Error('本机没有游客记录')
+if(!confirm('确认将本机游客记录合并至 '+who+'？合并后将自动上传。'))return
+function combine(a,b){if(Array.isArray(a)&&Array.isArray(b))return [...new Set([...a,...b].map(x=>json(x)))].map(x=>JSON.parse(x))
+if(a&&b&&typeof a==='object'&&typeof b==='object'&&!Array.isArray(a)&&!Array.isArray(b))return Object.fromEntries([...new Set([...Object.keys(a),...Object.keys(b)])].map(key=>[key,combine(a[key],b[key])]))
+return a??b}
+replace(combine(get(),guest),info())})
+$('history35').onclick=()=>run(async()=>{
+let {days}=await api('list');$('days35').replaceChildren()
+if(!days.length)msg('暂无历史备份')
+for(const {day} of days){let btn=document.createElement('button');btn.textContent='恢复 '+new Date(day*86400000).toISOString().slice(0,10)
+btn.onclick=()=>run(async()=>{if(confirm('用此备份替换本机并在下次同步上传？'))replace((await api('history',{day})).data,info())});$('days35').append(btn)}})
+$('logout35').onclick=()=>run(async()=>{
+if(json(get())!==json(info().base))throw Error('请先完成同步，再退出账号')
+await api('logout');for(let key of [k,meta,k+':before','emUser35'])store.removeItem(key);location.reload()})
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)queue()})
+run(()=>sync())
+})()
 </script>
 </body></html>

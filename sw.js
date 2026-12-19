@@ -1,4 +1,4 @@
-const BUILD_VERSION = 'v3.4.0-pwa.3-icon.1';
+const BUILD_VERSION = 'v3.5.0-fix1';
 
 function computeScopeId(scopeUrl) {
   let path = '/';
@@ -44,7 +44,7 @@ const ROOT_PATHNAME = new URL('./', SCOPE_URL).pathname;
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME).then((cache) => {
-      return cache.addAll(APP_SHELL_RELATIVE);
+      return cache.addAll(APP_SHELL_RELATIVE.map(path => new Request(new URL(path, SCOPE_URL), {cache: "reload"})));
     })
   );
 });
